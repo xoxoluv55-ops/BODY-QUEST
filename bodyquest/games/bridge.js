@@ -44,7 +44,16 @@
 
   if (ch === 'circulatory') {
     // 순환 대탐험: 최종 결과 화면(#ov-result)이 열리면 완료
-    ready(function () { watchClass('ov-result', 'show'); });
+    ready(function () {
+      watchClass('ov-result', 'show');
+      // 첨단 아케이드에 로그인한 이름을 팀 이름 칸에 미리 넣어 줌 (비어 있을 때만)
+      try {
+        var st = JSON.parse(localStorage.getItem('cheomdan_v1') || 'null');
+        var p = st && st.current && st.players && st.players[st.current];
+        var inp = document.getElementById('teamName');
+        if (p && p.name && inp && !inp.value) inp.value = p.name;
+      } catch (e) {}
+    });
   } else if (ch === 'respiratory') {
     // LUNG PARKOUR: 전체 엔딩(#ending, ALL CLEAR)이 열리면 완료
     ready(function () { watchClass('ending', 'show'); });

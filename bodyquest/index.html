@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<meta name="theme-color" content="#2a2150" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<title>BODY QUEST — 인체 속 우주 탐험 · 통합판</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #140f2e; overflow: hidden; overscroll-behavior: none; }
+  body { font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif; color: #fff; -webkit-tap-highlight-color: transparent; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; height: 100dvh; border: 0; display: block; background: #140f2e; }
+
+  /* ---------- 상단 탐험 지도 탭 ---------- */
+  #bqTab { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 2147483000;
+    display: flex; align-items: center; gap: 6px; padding: 3px 12px 5px; border: 0; border-radius: 0 0 14px 14px;
+    background: rgba(28, 20, 70, .72); color: #fff; font-family: inherit; font-weight: 700; font-size: 12px; line-height: 1.2; cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0,0,0,.35); opacity: .55; transition: opacity .2s, padding .2s; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+  #bqTab:hover, #bqTab:focus-visible, #bqTab.open { opacity: 1; padding-bottom: 7px; }
+  #bqTab .dots { display: flex; gap: 3px; }
+  #bqTab .dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.28); }
+  #bqTab .dots i.done { background: #5ff0b4; }
+  #bqTab .dots i.cur { outline: 2px solid #ffd54a; outline-offset: 1px; }
+
+  #bqMenu { position: fixed; top: 30px; left: 50%; transform: translateX(-50%) translateY(-8px); z-index: 2147483001;
+    width: min(560px, calc(100vw - 20px)); padding: 14px; border-radius: 20px; box-sizing: border-box;
+    background: rgba(24, 17, 62, .96); border: 2px solid rgba(190,170,255,.45); box-shadow: 0 16px 40px rgba(0,0,0,.5);
+    opacity: 0; pointer-events: none; transition: opacity .18s, transform .18s; }
+  #bqMenu.open { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+  #bqMenu h3 { margin: 2px 4px 10px; font-size: 15px; color: #cfc4ff; font-weight: 800; letter-spacing: .02em; }
+  .bq-route { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .bq-ch { position: relative; border: 2px solid rgba(255,255,255,.18); border-radius: 14px; padding: 10px 6px 9px; cursor: pointer;
+    background: rgba(255,255,255,.06); color: #fff; font-family: inherit; text-align: center; transition: transform .12s, background .12s; }
+  .bq-ch:hover { background: rgba(255,255,255,.13); transform: translateY(-2px); }
+  .bq-ch.cur { border-color: #ffd54a; background: rgba(255,213,74,.14); }
+  .bq-ch .ic { font-size: 26px; line-height: 1.1; }
+  .bq-ch .no { font-size: 10px; color: #b9adff; font-weight: 800; margin-top: 2px; }
+  .bq-ch .nm { font-size: 15px; font-weight: 800; margin-top: 1px; }
+  .bq-ch .sb { font-size: 10.5px; color: #d9d2ff; opacity: .85; margin-top: 2px; word-break: keep-all; }
+  .bq-ch .ck { position: absolute; top: 5px; right: 6px; font-size: 11px; color: #5ff0b4; font-weight: 900; }
+  .bq-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .bq-btn { flex: 1; min-width: 120px; border: 0; border-radius: 99px; padding: 10px 14px; font-family: inherit; font-weight: 800; font-size: 14px; line-height: 1; cursor: pointer;
+    color: #2a1080; background: linear-gradient(#ffffff, #e2d8ff); box-shadow: 0 4px 0 #8f78e6; }
+  .bq-btn.primary { color: #3a2200; background: linear-gradient(#ffe56a, #ffb21e); box-shadow: 0 4px 0 #c97f0a; }
+  .bq-btn:active { transform: translateY(2px); box-shadow: 0 2px 0 #8f78e6; }
+  .bq-note { margin: 10px 4px 0; font-size: 11px; color: #a99fe0; line-height: 1.5; }
+
+  /* ---------- 탐험 완료 카드 ---------- */
+  #bqDone { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 2147483002;
+    width: min(460px, calc(100vw - 24px)); box-sizing: border-box; padding: 16px 16px 14px; border-radius: 22px; text-align: center;
+    background: linear-gradient(#fffaf4, #fff0f6); color: #2f2563; border: 3px solid #fff; box-shadow: 0 0 24px rgba(255,200,240,.6), 0 14px 34px rgba(30,10,80,.5);
+    transform: translateX(-50%) translateY(140%); transition: transform .45s cubic-bezier(.2,1.3,.4,1); }
+  #bqDone.open { transform: translateX(-50%) translateY(0); }
+  #bqDone .t1 { font-size: 13px; font-weight: 800; color: #8a6cff; }
+  #bqDone .t2 { font-size: 21px; font-weight: 900; margin: 3px 0 4px; }
+  #bqDone .t3 { font-size: 13px; color: #5b5290; line-height: 1.5; word-break: keep-all; }
+  #bqDone .bq-row { margin-top: 12px; }
+  #bqDone .bq-btn { background: linear-gradient(#a98cff, #6a3ae0); color: #fff; box-shadow: 0 4px 0 #4a1aa8; }
+  #bqDone .bq-btn.primary { color: #3a2200; background: linear-gradient(#ffe56a, #ffb21e); box-shadow: 0 4px 0 #c97f0a; }
+
+  /* ---------- 챕터 전환 화면 ---------- */
+  #bqVeil { position: fixed; inset: 0; z-index: 2147482999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    background: radial-gradient(ellipse at 50% 40%, #3b2c8a 0%, #1a1240 55%, #0d0a22 100%); transition: opacity .5s; text-align: center; padding: 20px; }
+  #bqVeil.hide { opacity: 0; pointer-events: none; }
+  #bqVeil .logo { font-size: 15px; font-weight: 900; letter-spacing: .3em; color: #cfc4ff; }
+  #bqVeil .ic { font-size: 64px; animation: bqFloat 2.2s ease-in-out infinite; }
+  #bqVeil .cn { font-size: 14px; font-weight: 800; color: #ffd54a; letter-spacing: .12em; }
+  #bqVeil .nm { font-size: 34px; font-weight: 900; }
+  #bqVeil .sb { font-size: 15px; color: #d9d2ff; }
+  #bqVeil .bar { width: 220px; height: 6px; border-radius: 9px; background: rgba(255,255,255,.15); overflow: hidden; margin-top: 8px; }
+  #bqVeil .bar i { display: block; height: 100%; width: 40%; border-radius: 9px; background: linear-gradient(90deg, #8fd3ff, #ff8fc8); animation: bqLoad 1.1s ease-in-out infinite; }
+  #bqVeil .err { display: none; font-size: 13px; color: #ffb3c6; max-width: 420px; line-height: 1.6; }
+  @keyframes bqFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  @keyframes bqLoad { 0% { transform: translateX(-110%) } 100% { transform: translateX(260%) } }
+  @media (prefers-reduced-motion: reduce) { #bqVeil .ic, #bqVeil .bar i { animation: none; } }
+</style>
+</head>
+<body>
+<iframe id="game" title="BODY QUEST 게임 화면" allow="autoplay; fullscreen; gamepad; clipboard-write" ></iframe>
+
+<div id="bqVeil">
+  <div class="logo">BODY QUEST</div>
+  <div class="ic" id="vIc">🪐</div>
+  <div class="cn" id="vCn">인체 속 우주 탐험</div>
+  <div class="nm" id="vNm">불러오는 중…</div>
+  <div class="sb" id="vSb"></div>
+  <div class="bar"><i></i></div>
+  <div class="err" id="vErr">게임을 불러오는 데 시간이 오래 걸리고 있어요. 인터넷 연결을 확인하거나 새로고침해 주세요.</div>
+</div>
+
+<button id="bqTab" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="bqMenu">
+  🧭 <span id="tabName">탐험 지도</span> <span class="dots" id="tabDots"></span> ▾
+</button>
+
+<div id="bqMenu" role="dialog" aria-label="BODY QUEST 탐험 지도">
+  <h3>🪐 BODY QUEST 탐험 순서 — 차례대로 이어서 탐험해요</h3>
+  <div class="bq-route" id="route"></div>
+  <div class="bq-row">
+    <button class="bq-btn" type="button" id="mHome">🏠 BODY QUEST 처음 화면</button>
+    <button class="bq-btn" type="button" id="mArcade" hidden>⌂ 첨단 아케이드로</button>
+    <button class="bq-btn primary" type="button" id="mNext">다음 기관계 ▶</button>
+  </div>
+  <p class="bq-note">각 기관계 게임의 진행 기록은 이 브라우저에 따로 저장돼요. 다른 기관계로 갔다가 돌아와도 기록은 그대로 남아 있어요.</p>
+</div>
+
+<div id="bqDone" role="dialog" aria-live="polite">
+  <div class="t1" id="dT1">탐험 완료!</div>
+  <div class="t2" id="dT2"></div>
+  <div class="t3" id="dT3"></div>
+  <div class="bq-row">
+    <button class="bq-btn" type="button" id="dStay">여기 더 둘러보기</button>
+    <button class="bq-btn primary" type="button" id="dGo">다음 탐험 ▶</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var CH = [
+    { id: 'digestive',   file: 'games/digestive.html',   icon: '🍙', name: '소화계', sub: '구강 → 큰창자 · INSIDE RUSH' },
+    { id: 'circulatory', file: 'games/circulatory.html', icon: '❤️', name: '순환계', sub: '순환 대탐험 · 하트 스파크' },
+    { id: 'respiratory', file: 'games/respiratory.html', icon: '🫁', name: '호흡계', sub: 'LUNG PARKOUR · 산소의 여정' },
+    { id: 'urinary',     file: 'games/urinary.html',     icon: '💧', name: '배설계', sub: '콩팥 → 방광 · 배설계 탐험' }
+  ];
+  var KEY = 'bq_journey_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var frame = $('game'), veil = $('bqVeil'), tab = $('bqTab'), menu = $('bqMenu'), doneCard = $('bqDone');
+  var cur = -1, loadTimer = 0;
+
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '{}'); return v && typeof v === 'object' ? v : {}; } catch (e) { return {}; } }
+  function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) {} }
+  var J = load(); if (!Array.isArray(J.done)) J.done = [];
+
+  function idx(id) { for (var i = 0; i < CH.length; i++) if (CH[i].id === id) return i; return -1; }
+
+  function render() {
+    var r = $('route'); r.innerHTML = '';
+    CH.forEach(function (c, i) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'bq-ch' + (i === cur ? ' cur' : '');
+      b.innerHTML = (J.done.indexOf(c.id) >= 0 ? '<span class="ck">✔ 완료</span>' : '') +
+        '<div class="ic">' + c.icon + '</div><div class="no">CHAPTER ' + (i + 1) + '</div><div class="nm">' + c.name + '</div><div class="sb">' + c.sub + '</div>';
+      b.addEventListener('click', function () { closeMenu(); go(i); });
+      r.appendChild(b);
+    });
+    var d = $('tabDots'); d.innerHTML = '';
+    CH.forEach(function (c, i) {
+      var dot = document.createElement('i');
+      if (J.done.indexOf(c.id) >= 0) dot.className = 'done';
+      if (i === cur) dot.className += ' cur';
+      d.appendChild(dot);
+    });
+    if (cur >= 0) $('tabName').textContent = (cur + 1) + '. ' + CH[cur].name;
+    $('mNext').style.display = cur < CH.length - 1 ? '' : 'none';
+    if (cur < CH.length - 1) $('mNext').textContent = '다음: ' + CH[cur + 1].name + ' ▶';
+  }
+
+  function focusGame() {
+    try { frame.focus(); frame.contentWindow && frame.contentWindow.postMessage({ bq: 'focus' }, '*'); } catch (e) {}
+  }
+
+  function go(i, fromHash) {
+    if (i < 0 || i >= CH.length) i = 0;
+    closeDone();
+    var c = CH[i];
+    $('vIc').textContent = c.icon;
+    $('vCn').textContent = 'CHAPTER ' + (i + 1) + ' / ' + CH.length;
+    $('vNm').textContent = c.name + ' 탐험';
+    $('vSb').textContent = c.sub;
+    $('vErr').style.display = 'none';
+    veil.classList.remove('hide');
+    cur = i; J.last = c.id; save(J); render();
+    if (!fromHash && location.hash.slice(1) !== c.id) {
+      try { history.replaceState(null, '', '#' + c.id); } catch (e) { location.hash = c.id; }
+    }
+    clearTimeout(loadTimer);
+    loadTimer = setTimeout(function () { $('vErr').style.display = 'block'; }, 20000);
+    // 항상 새로 불러와 이전 게임의 소리·타이머가 확실히 멈추도록
+    frame.src = c.file + '?v=1';
+  }
+
+  frame.addEventListener('load', function () {
+    if (!frame.getAttribute('src')) return;
+    clearTimeout(loadTimer);
+    setTimeout(function () { veil.classList.add('hide'); focusGame(); }, 350);
+  });
+
+  // ---------- 탐험 지도 메뉴 ----------
+  function openMenu() { render(); menu.classList.add('open'); tab.classList.add('open'); tab.setAttribute('aria-expanded', 'true'); }
+  function closeMenu() { menu.classList.remove('open'); tab.classList.remove('open'); tab.setAttribute('aria-expanded', 'false'); focusGame(); }
+  tab.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.contains('open') ? closeMenu() : openMenu(); });
+  menu.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () { if (menu.classList.contains('open')) closeMenu(); });
+  // iframe 안을 누르면 상위 문서가 blur 됨 → 메뉴 닫기
+  window.addEventListener('blur', function () { if (menu.classList.contains('open')) { menu.classList.remove('open'); tab.classList.remove('open'); } });
+  $('mHome').addEventListener('click', function () { closeMenu(); go(0); });
+  $('mNext').addEventListener('click', function () { closeMenu(); go(cur + 1); });
+  // 첨단 아케이드(상위 창) 안에서 열렸을 때만 '아케이드로' 버튼 표시
+  if (window.parent !== window) {
+    $('mArcade').hidden = false;
+    $('mArcade').addEventListener('click', function () { closeMenu(); try { window.parent.postMessage({ cd: 'exit' }, '*'); } catch (e) {} });
+  }
+
+  // ---------- 탐험 완료 카드 ----------
+  function closeDone() { doneCard.classList.remove('open'); }
+  function showDone(i) {
+    var c = CH[i], last = i === CH.length - 1;
+    $('dT1').textContent = '🎉 CHAPTER ' + (i + 1) + ' 탐험 완료!';
+    if (last) {
+      $('dT2').textContent = 'BODY QUEST 4대 기관계 완주!';
+      $('dT3').textContent = '소화계 → 순환계 → 호흡계 → 배설계까지 인체 속 우주 탐험을 모두 마쳤어요. 수고했어요!';
+      $('dGo').textContent = '🏠 처음 화면으로';
+    } else {
+      $('dT2').textContent = c.name + ' 탐험을 마쳤어요!';
+      $('dT3').textContent = '다음 목적지는 ' + CH[i + 1].icon + ' ' + CH[i + 1].name + ' — ' + CH[i + 1].sub;
+      $('dGo').textContent = '다음: ' + CH[i + 1].name + ' 탐험 ▶';
+    }
+    doneCard.classList.add('open');
+  }
+  $('dStay').addEventListener('click', function () { closeDone(); focusGame(); });
+  $('dGo').addEventListener('click', function () { var n = cur + 1; go(n >= CH.length ? 0 : n); });
+
+  // ---------- 게임 → 셸 메시지 ----------
+  window.addEventListener('message', function (e) {
+    if (e.source !== frame.contentWindow) return;
+    var d = e.data; if (!d || typeof d !== 'object' || !d.bq) return;
+    var i = idx(d.ch);
+    if (d.bq === 'complete' && i === cur) {
+      if (J.done.indexOf(d.ch) < 0) { J.done.push(d.ch); save(J); }
+      render(); showDone(i);
+      if (window.parent !== window) { try { window.parent.postMessage({ cd: 'progress', game: 'bodyquest' }, '*'); } catch (er) {} }
+    } else if (d.bq === 'go' && i >= 0) {
+      go(i);
+    }
+  });
+
+  window.addEventListener('hashchange', function () {
+    var i = idx(location.hash.slice(1));
+    if (i >= 0 && i !== cur) go(i, true);
+  });
+
+  var start = idx(location.hash.slice(1));
+  go(start >= 0 ? start : 0, start >= 0);
+})();
+</script>
+</body>
+</html>

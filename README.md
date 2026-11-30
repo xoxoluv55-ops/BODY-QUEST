@@ -1,14 +1,16 @@
-# BODY QUEST — 인체 속 우주 탐험 (통합판)
+# 첨단 아케이드
 
-물리치료과 1학년용 해부생리 교육 웹게임. 4개 기관계 게임을 순서대로 이어서 플레이합니다.
+물리치료학과 팀 **첨단**이 만든 해부·생리 학습 게임 모음입니다.
 
-| 순서 | 기관계 | 파일 |
-|---|---|---|
-| 1 | 소화계 (INSIDE RUSH) | `games/digestive.html` |
-| 2 | 순환계 (순환 대탐험 · 하트 스파크) | `games/circulatory.html` |
-| 3 | 호흡계 (LUNG PARKOUR) | `games/respiratory.html` |
-| 4 | 배설계 | `games/urinary.html` |
+- 주소: https://xoxoluv55-ops.github.io/BODY-QUEST/
+- 로그인(이름·반) → 게임 고르기 → 점수가 순위표에 반영
 
-- `index.html` — 통합 셸. 상단 🧭 탭으로 기관계 이동, 각 게임 엔딩 시 '다음 탐험' 카드 표시
-- `games/bridge.js` — 각 게임의 완료 순간을 셸에 알려 주는 연결 스크립트
-- 바로가기: `index.html#circulatory`, `#respiratory`, `#urinary`
+| 게임 | 위치 |
+|---|---|
+| BODY QUEST — 인체 속 우주 탐험 (소화→순환→호흡→배설) | `bodyquest/` (이 저장소) |
+| NERVE RUNNER | `../jejutest/` (xoxoluv55-ops/jejutest 저장소의 GitHub Pages) |
+| ANATOMY ESCAPE | `../jejutest/anatomy/` (같은 곳) |
+
+- 점수는 각 게임이 브라우저에 저장한 기록을 읽어 계산합니다. 계산 방법은 사이트의 '점수는 이렇게 계산해요'에 있습니다.
+- 여러 기기 순위를 하나로 모으려면 `apps-script/README.md`를 따라 구글 시트를 연결하세요.
+- NERVE RUNNER와 ANATOMY ESCAPE는 jejutest 저장소의 페이지 설정을 그대로 사용합니다. 그쪽 Pages 설정을 바꾸면 링크도 함께 바꿔야 합니다.
