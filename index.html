@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <meta name="theme-color" content="#140f38" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<title>첨단 아케이드 — 몸 속을 공부하는 게임들</title>
+<title>첨단 아케이드 — 물리치료학과 해부·생리 게임 학습</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap" rel="stylesheet" />
@@ -183,6 +183,107 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
   .game { padding: 20px; }
   .ranks li { grid-template-columns: 40px 1fr auto; padding: 11px 14px; }
 }
+/* ===== v2: 학습 플랫폼 화면 ===== */
+.pitch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }
+.pitch li { padding: 14px 16px; border-radius: 18px; background: rgba(255,255,255,.05); border: 1px solid var(--line); font-size: 15px; line-height: 1.5; }
+.pitch b { display: block; font-size: 13px; color: var(--xray); letter-spacing: .02em; margin-bottom: 2px; }
+.sec { margin-top: 54px; }
+.sec > h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 34px; line-height: 1.15; }
+.sec > .sub { margin: 6px 0 16px; color: var(--dim); font-size: 15px; max-width: 46em; }
+.tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 99px; background: rgba(255,255,255,.1); color: var(--dim); vertical-align: middle; }
+/* 시작 추천 */
+.finder { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: stretch; }
+.q { margin: 0 0 14px; }
+.q > b { display: block; font-size: 15px; margin-bottom: 8px; }
+.opts { display: flex; flex-wrap: wrap; gap: 8px; }
+.opts button { border: 1px solid var(--line); background: rgba(255,255,255,.04); border-radius: 99px; padding: 9px 15px; font-size: 15px; font-weight: 600; color: var(--ink); min-height: 44px; }
+.opts button[aria-pressed="true"] { background: var(--xray); color: #0d1a3a; border-color: var(--xray); }
+.pick { display: flex; flex-direction: column; justify-content: space-between; padding: 22px; border-radius: 22px; background: linear-gradient(160deg, #2d2378, #1b1550); border: 1px solid var(--line); }
+.pick .t { font-size: 13px; color: var(--dim); }
+.pick h3 { margin: 4px 0 6px; font-family: var(--display); font-weight: 400; font-size: 30px; line-height: 1.15; }
+.pick p { margin: 0; font-size: 15px; color: #e7e2ff; }
+.pick ul { margin: 10px 0 0; padding-left: 18px; font-size: 14px; color: var(--dim); }
+.pick .row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; align-items: center; }
+.pick .play { background: linear-gradient(#ffe8a0, var(--gold)); }
+.why { font-size: 12.5px; color: var(--dim); margin-top: 10px; }
+/* 학습 지도 */
+.map { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+.unit { display: flex; flex-direction: column; gap: 4px; padding: 14px; border-radius: 18px; background: rgba(255,255,255,.04); border: 1px solid var(--line); text-align: left; color: var(--ink); min-height: 128px; }
+.unit .g { font-size: 12px; color: var(--dim); }
+.unit .nm { font-weight: 800; font-size: 17px; }
+.unit .st { margin-top: auto; font-size: 13px; font-weight: 700; }
+.unit .pg { font-size: 12.5px; color: var(--dim); line-height: 1.4; }
+.unit.s0 .st { color: var(--dim); }
+.unit.s1 { border-color: rgba(255,211,107,.5); } .unit.s1 .st { color: var(--gold); }
+.unit.s2 { border-color: rgba(125,255,198,.5); background: rgba(125,255,198,.07); } .unit.s2 .st { color: #7dffc6; }
+.unit:hover { background: rgba(255,255,255,.09); }
+.next { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 14px; padding: 16px 18px; border-radius: 18px; background: rgba(130,233,255,.08); border: 1px solid rgba(130,233,255,.35); }
+.next p { margin: 0; flex: 1; min-width: 220px; font-size: 15.5px; }
+.next p b { color: var(--xray); }
+.next .play { padding: 10px 20px; font-size: 15px; background: linear-gradient(#d4fbff, var(--xray)); }
+.honest { margin-top: 10px; font-size: 13px; color: var(--dim); }
+/* 오답 복습 */
+.review { display: grid; grid-template-columns: 1fr 1.6fr; gap: 18px; align-items: start; }
+.topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.topics li { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 15px; }
+.topics .bar { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(255,255,255,.08); overflow: hidden; }
+.topics .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--signal), var(--gold)); }
+.topics .c { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--signal); }
+.wq { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.wq li { padding: 14px 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.wq .tp { font-size: 12.5px; color: var(--dim); }
+.wq .qq { margin: 3px 0 8px; font-weight: 700; font-size: 15.5px; }
+.wq details summary { cursor: pointer; font-size: 14px; color: var(--xray); font-weight: 700; }
+.wq .ans { margin: 8px 0 0; font-size: 14.5px; }
+.wq .ans b { color: #7dffc6; }
+.wq .exp { margin: 6px 0 0; font-size: 14px; color: #ded8ff; }
+.wq .cnt { float: right; font-size: 12.5px; font-weight: 700; color: var(--signal); }
+.emptybox { padding: 26px 18px; border-radius: 18px; border: 1px dashed var(--line); text-align: center; color: var(--dim); font-size: 15px; }
+/* 선배 노트 */
+.senior { display: grid; grid-template-columns: 1fr 1.5fr; gap: 18px; align-items: start; }
+.flow { list-style: none; margin: 0; padding: 0; counter-reset: f; display: grid; gap: 8px; }
+.flow li { counter-increment: f; position: relative; padding: 12px 14px 12px 50px; border-radius: 14px; background: rgba(255,255,255,.04); border: 1px solid var(--line); font-size: 14.5px; }
+.flow li::before { content: counter(f); position: absolute; left: 14px; top: 11px; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--signal); color: #2a0d1c; }
+.flow b { display: block; font-size: 15px; }
+.notes { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.notes li { padding: 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line); }
+.notes .meta { font-size: 12.5px; color: var(--dim); }
+.notes .said { margin: 6px 0 0; font-size: 15.5px; font-weight: 700; }
+.notes .fix { margin: 8px 0 0; padding: 10px 12px; border-radius: 12px; background: rgba(125,255,198,.08); font-size: 14.5px; }
+.notes .fix b { color: #7dffc6; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.cta button { border: 0; border-radius: 99px; padding: 11px 18px; font-weight: 800; font-size: 15px; min-height: 44px; }
+.cta .a { background: linear-gradient(#ffd0dc, var(--signal)); color: #2a0d1c; }
+.cta .b { background: rgba(255,255,255,.1); }
+.sheet.wide { width: min(560px, 100%); max-height: 92vh; overflow: auto; }
+.sheet select, .sheet textarea { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: rgba(0,0,0,.25); font: inherit; font-size: 16px; color: var(--ink); }
+.sheet select option { color: #111; }
+.sheet textarea { min-height: 96px; resize: vertical; }
+.sheet .chk { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 14px; color: var(--dim); }
+.sheet .chk input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.seg label { margin: 0; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: inline-block; border: 1px solid var(--line); border-radius: 99px; padding: 7px 13px; font-size: 14px; font-weight: 600; cursor: pointer; }
+.seg input:checked + span { background: var(--xray); color: #0d1a3a; border-color: var(--xray); }
+.seg input:focus-visible + span { outline: 3px solid var(--xray); outline-offset: 2px; }
+/* 교수자 */
+.tstat { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.tstat div { padding: 12px; border-radius: 14px; background: rgba(0,0,0,.2); text-align: center; }
+.tstat b { display: block; font-family: var(--display); font-size: 28px; font-weight: 400; }
+.tstat small { color: var(--dim); font-size: 12.5px; }
+.roadmap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+.roadmap div { padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); font-size: 14px; color: var(--dim); }
+.roadmap b { display: block; color: var(--ink); font-size: 15px; margin-bottom: 4px; }
+@media (max-width: 1000px) { .map { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 860px) {
+  .pitch, .finder, .review, .senior, .roadmap { grid-template-columns: 1fr; }
+}
+@media (max-width: 520px) {
+  .map { grid-template-columns: repeat(2, 1fr); }
+  .sec > h2 { font-size: 28px; }
+  .tstat { grid-template-columns: 1fr 1fr 1fr; }
+}
 @media (prefers-reduced-motion: reduce) {
   .word .ecg { animation: none; stroke-dashoffset: 0; }
   .word .spark { display: none; }
@@ -220,8 +321,43 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
         <circle class="spark" id="spark" r="9" cx="0" cy="110" />
       </svg>
     </div>
-    <p class="lede">몸 속을 공부하는 세 개의 게임.
-      <span>수업에서 어려웠던 해부학과 생리학을 직접 달리고, 풀고, 탈출하면서 익혀요. 로그인하면 내 점수가 순위표에 올라가요.</span></p>
+    <p class="lede">해부·생리 시험 전, <b>내가 어디를 모르는지</b> 게임으로 찾고 바로 복습해요.
+      <span>물리치료학과 팀 첨단이 직접 공부하며 헷갈렸던 내용으로 만든 세 개의 게임과, 게임 기록을 모아 보여 주는 학습 지도예요.</span></p>
+    <ul class="pitch">
+      <li><b>누구를 위해</b>해부학·생리학을 처음 배우는 물리치료학과 1학년</li>
+      <li><b>무엇이 다른가</b>문제를 틀리면 기록이 남고, 다음에 복습할 곳을 알려 줘요. 선배들이 실제로 헷갈린 개념은 전공 검토를 거쳐 문제가 돼요.</li>
+      <li><b>지금 시작</b>아래에서 목적과 범위를 고르면 어떤 게임부터 할지 바로 정해 드려요.</li>
+    </ul>
+  </section>
+
+  <section class="sec" aria-labelledby="finderTitle" id="finder">
+    <h2 id="finderTitle">오늘 뭐부터 할까요?</h2>
+    <p class="sub">두세 번만 누르면 지금 상황에 맞는 게임과 시작 지점을 정해 드려요. <span class="tag">규칙 기반 추천</span></p>
+    <div class="finder">
+      <div>
+        <div class="q"><b>1. 지금 목적은?</b>
+          <div class="opts" data-q="goal">
+            <button type="button" data-v="first" aria-pressed="false">처음 배우는 중</button>
+            <button type="button" data-v="exam" aria-pressed="false">시험 대비 문제 풀이</button>
+            <button type="button" data-v="review" aria-pressed="false">틀린 것 복습</button>
+          </div></div>
+        <div class="q"><b>2. 공부할 범위는?</b>
+          <div class="opts" data-q="unit">
+            <button type="button" data-v="digestive" aria-pressed="false">소화계</button>
+            <button type="button" data-v="circulatory" aria-pressed="false">순환계</button>
+            <button type="button" data-v="respiratory" aria-pressed="false">호흡계</button>
+            <button type="button" data-v="urinary" aria-pressed="false">배설계</button>
+            <button type="button" data-v="nerve" aria-pressed="false">신경계</button>
+            <button type="button" data-v="skeleton" aria-pressed="false">뼈대</button>
+          </div></div>
+        <div class="q"><b>3. 쓸 수 있는 시간은?</b>
+          <div class="opts" data-q="time">
+            <button type="button" data-v="short" aria-pressed="false">짧게 (쉬는 시간)</button>
+            <button type="button" data-v="long" aria-pressed="false">길게 (자습 시간)</button>
+          </div></div>
+      </div>
+      <div class="pick" id="pick" aria-live="polite"></div>
+    </div>
   </section>
 
   <section class="games" aria-label="게임 고르기">
@@ -249,6 +385,49 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
       <p class="d">폐쇄된 지하 인체 연구소 BODY LAB. 해부학 퍼즐을 풀어야 문이 열려요.</p>
       <div class="row"><button class="play" type="button" data-play="escape">탈출 시작</button><span class="mine" data-mine="escape"></span></div>
     </article>
+  </section>
+
+
+  <section class="sec" aria-labelledby="mapTitle" id="map">
+    <h2 id="mapTitle">내 학습 지도</h2>
+    <p class="sub">세 게임에 흩어진 기록을 기관계 단위로 모았어요. 칸을 누르면 그 부분부터 바로 시작해요.</p>
+    <div class="map" id="mapGrid"></div>
+    <div class="next" id="nextBox"></div>
+    <p class="honest">기록은 이 기기의 브라우저에 저장된 게임 기록을 읽어서 보여 줘요. 다른 기기에서 한 기록은 여기 나오지 않아요.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="reviewTitle" id="review">
+    <h2 id="reviewTitle">오답 복습</h2>
+    <p class="sub">게임에서 틀린 문제를 주제별로 모았어요. 많이 틀린 주제부터 해설을 읽고, 같은 게임에서 다시 맞히면 목록에서 빠져요.</p>
+    <div class="review">
+      <div>
+        <ul class="topics" id="wTopics"></ul>
+        <p class="honest">지금은 문제별 정답·오답이 저장되는 <b>호흡계(LUNG PARKOUR)</b> 문제 54개만 모아요. 다른 게임의 오답 기록은 <a href="#roadmap">개발 예정</a>이에요.</p>
+      </div>
+      <ul class="wq" id="wList"></ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="seniorTitle" id="senior">
+    <h2 id="seniorTitle">선배들은 여기서 틀렸다</h2>
+    <p class="sub">물리치료학과 학생이 실제로 공부하다 헷갈린 내용을 모아요. 전공 검토를 통과한 내용만 여기에 공개되고, 게임 문제로 만들어져요.</p>
+    <div class="senior">
+      <div>
+        <ol class="flow">
+          <li><b>학생 제보</b>헷갈렸던 개념, 문제 아이디어, 게임 속 오류를 남겨요. 이름은 받지 않아요.</li>
+          <li><b>전공 검토</b>교수님 또는 고학년 검토자가 내용을 확인하고 설명을 정리해요.</li>
+          <li><b>공개 · 문제화</b>승인된 내용만 이 게시판에 오르고, 다음 업데이트에서 게임 문제가 돼요.</li>
+        </ol>
+        <div class="cta">
+          <button type="button" class="a" data-note="confuse">헷갈렸던 개념 남기기</button>
+          <button type="button" class="b" data-note="idea">문제 제안</button>
+          <button type="button" class="b" data-note="error">오류 신고</button>
+          <button type="button" class="b" data-note="review">체험 후기</button>
+        </div>
+        <p class="honest" id="noteSrc"></p>
+      </div>
+      <ul class="notes" id="notes"></ul>
+    </div>
   </section>
 
   <section class="board" aria-labelledby="rankTitle">
@@ -285,9 +464,19 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
     </aside>
   </section>
 
+
+  <section class="sec" aria-labelledby="roadTitle" id="roadmap">
+    <h2 id="roadTitle">지금 되는 것과 앞으로 할 것</h2>
+    <p class="sub">공모전 제출 시점(2026년 12월 4일) 기준이에요.</p>
+    <div class="roadmap">
+      <div><b>✅ 지금 작동해요</b>세 게임 플레이 · 이름 로그인과 순위표 · 목적별 시작 추천(규칙 기반) · 기관계별 학습 지도 · 호흡계 오답 복습 · 헷갈린 개념/문제 제안/오류 신고/후기 제보 · 검토 승인된 제보만 공개 · 교수자용 익명 집계(온라인 연결 시)</div>
+      <div><b>🛠 개발 예정</b>소화·순환·배설계와 NERVE RUNNER·ANATOMY ESCAPE의 문제별 오답 기록 · 승인된 선배 노트를 게임 문제로 자동 반영 · 여러 기기 기록 합치기(계정) · 학습 기록을 바탕으로 한 AI 맞춤 해설</div>
+    </div>
+  </section>
+
   <footer>
     <span>© 팀 첨단 · 물리치료학과 해부생리 학습 게임</span>
-    <button type="button" id="btnCfg">선생님 설정: 온라인 순위 연결</button>
+    <span><button type="button" id="btnTeach">교수자 보기</button> · <button type="button" id="btnCfg">선생님 설정: 온라인 순위 연결</button></span>
   </footer>
 </div>
 
@@ -324,6 +513,56 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
   </form>
 </div>
 
+
+<!-- 선배 노트 제보 -->
+<div class="modal" id="noteM" role="dialog" aria-modal="true" aria-labelledby="noteTitle">
+  <form class="sheet wide" id="noteForm" autocomplete="off">
+    <h2 id="noteTitle">공부하다 헷갈린 것 남기기</h2>
+    <p>전공 검토를 거친 뒤 공개돼요. 이름·학번은 받지 않아요.</p>
+    <label>종류</label>
+    <div class="seg" id="nType">
+      <label><input type="radio" name="nt" value="confuse" checked /><span>헷갈린 개념</span></label>
+      <label><input type="radio" name="nt" value="idea" /><span>문제 제안</span></label>
+      <label><input type="radio" name="nt" value="error" /><span>오류 신고</span></label>
+      <label><input type="radio" name="nt" value="review" /><span>체험 후기</span></label>
+      <label><input type="radio" name="nt" value="wish" /><span>추가 희망 콘텐츠</span></label>
+    </div>
+    <label for="nUnit">관련 범위</label>
+    <select id="nUnit">
+      <option value="">고르지 않음</option>
+      <option value="digestive">소화계</option><option value="circulatory">순환계</option>
+      <option value="respiratory">호흡계</option><option value="urinary">배설계</option>
+      <option value="nerve">신경계</option><option value="skeleton">뼈대</option>
+      <option value="muscle">근육</option><option value="etc">기타</option>
+    </select>
+    <label for="nText" id="nTextLb">무엇이 헷갈렸나요?</label>
+    <textarea id="nText" maxlength="500" placeholder="예) 기관지와 세기관지 중 어디에 연골이 있는지 매번 헷갈렸어요."></textarea>
+    <label for="nHow" id="nHowLb">어떻게 이해했거나, 어떤 문제가 있으면 좋겠나요? (선택)</label>
+    <textarea id="nHow" maxlength="500" placeholder="예) '연골은 굵은 관에만, 가는 관은 근육으로 조절'이라고 외우니 덜 헷갈렸어요."></textarea>
+    <label for="nYear">학년 (선택)</label>
+    <select id="nYear"><option value="">고르지 않음</option><option>1학년</option><option>2학년</option><option>3학년</option><option>4학년</option><option>교수자</option></select>
+    <label class="chk"><input type="checkbox" id="nAgree" /> 남긴 내용이 전공 검토를 거쳐 게시판과 게임 문제에 쓰이는 데 동의해요. (이름·연락처는 수집하지 않아요)</label>
+    <div class="err" id="noteErr" role="alert"></div>
+    <div class="acts">
+      <button type="button" class="btn-sub" id="noteCancel">닫기</button>
+      <button type="submit" class="btn-main">보내기</button>
+    </div>
+  </form>
+</div>
+<!-- 교수자 보기 -->
+<div class="modal" id="teach" role="dialog" aria-modal="true" aria-labelledby="teachTitle">
+  <div class="sheet wide">
+    <h2 id="teachTitle">교수자 보기</h2>
+    <p id="teachSrc">이름 없이 집계된 숫자만 보여요.</p>
+    <div class="tstat" id="tStat"></div>
+    <label>학생들이 많이 틀린 호흡계 주제</label>
+    <ul class="topics" id="tTopics" style="margin-top:8px"></ul>
+    <label>제보 처리 현황</label>
+    <p id="tNotes" style="margin-top:6px"></p>
+    <p style="font-size:13px">제보 검토: 연결한 구글 시트의 <b>notes</b> 탭에서 상태를 <b>승인</b>으로 바꾸고 ‘정리’ 칸에 설명을 적으면 게시판에 공개돼요.</p>
+    <div class="acts"><button type="button" class="btn-sub" id="teachClose">닫기</button></div>
+  </div>
+</div>
 <!-- 게임 화면 -->
 <div id="stage" aria-hidden="true">
   <button id="exit" type="button">⌂ 첨단 아케이드로</button>
@@ -408,7 +647,7 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
   function rankUrl() { var u = ''; try { u = localStorage.getItem(CFG) || ''; } catch (e) {} return String(u || RANK_URL || '').trim(); }
   function submitOnline(p) {
     var url = rankUrl(); if (!url || !p) return;
-    var body = JSON.stringify({ action: 'submit', key: keyOf(p.name, p.cls), name: p.name, cls: p.cls || '', bodyquest: p.best.bodyquest || 0, nerve: p.best.nerve || 0, escape: p.best.escape || 0 });
+    var body = JSON.stringify({ action: 'submit', key: keyOf(p.name, p.cls), name: p.name, cls: p.cls || '', bodyquest: p.best.bodyquest || 0, nerve: p.best.nerve || 0, escape: p.best.escape || 0, weak: QZ ? weakTopics() : null });
     try { fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: body }).then(function () { setTimeout(loadOnline, 1500); }).catch(function () {}); } catch (e) {}
   }
   function loadOnline() {
@@ -508,21 +747,21 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
     $('cfg').classList.remove('open');
     toast(u ? '온라인 순위를 연결했어요' : '이 기기 순위로 바꿨어요');
     var p = me(); if (p) submitOnline(p);
-    loadOnline();
+    loadOnline(); loadNotes(); flushOutbox(); renderNotes();
   });
 
   /* ---------- 게임 열기 ---------- */
   var stage = $('stage'), frame = $('frame'), veil = $('veil'), cur = null, poll = 0, slow = 0;
-  function play(id) {
+  function play(id, ch) {
     var g = GAMES[id]; if (!g) return;
-    if (!me()) { afterLogin = function () { play(id); }; openLogin(false); return; }
+    if (!me()) { afterLogin = function () { play(id, ch); }; openLogin(false); return; }
     cur = id;
     $('veilTitle').textContent = g.name; $('veilSub').textContent = g.sub; $('veilErr').style.display = 'none';
     veil.classList.remove('hide');
     stage.classList.toggle('ownTab', !!g.ownTab);
     stage.classList.add('open'); stage.setAttribute('aria-hidden', 'false');
     document.body.classList.add('playing');
-    frame.src = g.src;
+    frame.src = g.src + (ch ? '#' + ch : '');
     clearTimeout(slow); slow = setTimeout(function () { $('veilErr').style.display = 'block'; }, 20000);
     clearInterval(poll); poll = setInterval(function () { if (capture()) render(); }, 5000);
     try { history.replaceState(null, '', '#play=' + id); } catch (e) {}
@@ -531,12 +770,12 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
     if (!cur) return;
     var name = GAMES[cur].name, before = (me() && me().best[cur]) || 0;
     clearInterval(poll); clearTimeout(slow);
-    capture();
+    capture(); if (me()) submitOnline(me());
     frame.src = 'about:blank';
     stage.classList.remove('open'); stage.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('playing');
     var after = (me() && me().best[cur]) || 0;
-    cur = null; render(); loadOnline();
+    cur = null; render(); renderLearn(); loadOnline();
     try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
     if (after > before) toast(name + ' 새 기록 ' + fmt(after) + '점!');
   }
@@ -553,7 +792,7 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
     if (d.cd === 'progress') { if (capture()) render(); }
   });
   document.querySelectorAll('[data-play]').forEach(function (b) { b.addEventListener('click', function () { play(b.getAttribute('data-play')); }); });
-  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && capture()) render(); });
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden' && capture()) render(); if (document.visibilityState === 'visible' && !cur) renderLearn(); });
   window.addEventListener('pagehide', function () { capture(); });
 
   var tt = 0;
@@ -576,8 +815,249 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
     requestAnimationFrame(step);
   })();
 
+  /* =====================================================================
+     v2 학습 플랫폼: 학습 지도 · 시작 추천 · 오답 복습 · 선배 노트 · 교수자 보기
+     - 모든 판단은 아래에 적힌 '규칙'으로 해요. AI 모델을 부르지 않아요.
+     - 게임 코드는 바꾸지 않고, 각 게임이 브라우저에 저장한 기록만 읽어요.
+     ===================================================================== */
+  var UNITS = [
+    { id: 'digestive',   name: '소화계', game: 'bodyquest', ch: 'digestive',   g: 'BODY QUEST 1장' },
+    { id: 'circulatory', name: '순환계', game: 'bodyquest', ch: 'circulatory', g: 'BODY QUEST 2장' },
+    { id: 'respiratory', name: '호흡계', game: 'bodyquest', ch: 'respiratory', g: 'BODY QUEST 3장' },
+    { id: 'urinary',     name: '배설계', game: 'bodyquest', ch: 'urinary',     g: 'BODY QUEST 4장' },
+    { id: 'nerve',       name: '신경계', game: 'nerve',     g: 'NERVE RUNNER' },
+    { id: 'skeleton',    name: '뼈대',   game: 'escape',    g: 'ANATOMY ESCAPE' }
+  ];
+  var UNIT = {}; UNITS.forEach(function (u) { UNIT[u.id] = u; });
+  function cnt(o) { return o && typeof o === 'object' ? Object.keys(o).filter(function (k) { return o[k]; }).length : 0; }
+
+  /* 기관계별 상태: 0 시작 전 · 1 진행 중 · 2 완료 (완료 기준은 각 게임의 '완료' 기록) */
+  function unitStatus() {
+    var J = readJSON('bq_journey_v1') || {}, done = Array.isArray(J.done) ? J.done : [];
+    var out = {};
+    var d = readJSON('bodyquest.rush.v1') || {};
+    var dc = cnt(d.cleared);
+    out.digestive = { s: done.indexOf('digestive') >= 0 ? 2 : (dc || cnt(d.best) || num(d.plays)) ? 1 : 0, pg: dc ? '구간 ' + dc + '곳 통과' : '' };
+    var cc = readJSON('bodyQuest_circ_cleared_v1'), cr = readJSON('bodyQuest_circ_records_v1');
+    cc = Array.isArray(cc) ? cc.length : 0;
+    out.circulatory = { s: done.indexOf('circulatory') >= 0 ? 2 : (cc || (Array.isArray(cr) && cr.length)) ? 1 : 0, pg: cc ? '스테이지 ' + cc + '개 클리어' : '' };
+    var l = readJSON('lungParkour.save.v1') || {}, lr = cnt(l.records), qz = quizStats();
+    out.respiratory = { s: done.indexOf('respiratory') >= 0 ? 2 : (lr || qz.answered) ? 1 : 0,
+      pg: (lr ? '스테이지 ' + lr + '개' : '') + (qz.answered ? (lr ? ' · ' : '') + '문제 ' + qz.solved + '/' + qz.total + ' 맞힘' : '') };
+    var u = readJSON('bq_urinary_v1') || {}, ud = Array.isArray(u.done) ? u.done.length : 0;
+    out.urinary = { s: done.indexOf('urinary') >= 0 || ud >= 4 ? 2 : (ud || u.started) ? 1 : 0, pg: ud ? '구역 ' + ud + '/4 완성' : '' };
+    var n = readJSON('nerverunner_web_v1') || {}, nb = cnt(n.bestScore);
+    out.nerve = { s: nb ? 1 : 0, pg: nb ? '기록 남긴 코스 ' + nb + '개' : '' };
+    var e = readJSON('anatomy-escape-save-v1') || {}, ec = Array.isArray(e.cleared) ? e.cleared.length : 0, ea = Array.isArray(e.archive) ? e.archive.length : 0;
+    out.skeleton = { s: ec ? 2 : ea ? 1 : 0, pg: ec ? '탈출 ' + ec + '회' + (ea ? ' · 기록 ' + ea + '개' : '') : ea ? '모은 기록 ' + ea + '개' : '' };
+    return out;
+  }
+
+  /* ---------- 호흡계 문제 데이터 (hub/data/respiratory-quiz.json, 게임 파일에서 추출) ---------- */
+  var QZ = null;
+  function loadQuiz() {
+    fetch('hub/data/respiratory-quiz.json').then(function (r) { return r.json(); })
+      .then(function (d) { QZ = d; renderLearn(); }).catch(function () { QZ = { topics: {}, questions: {} }; renderLearn(); });
+  }
+  function quizStats() {
+    var l = readJSON('lungParkour.save.v1') || {}, q = l.quiz || {}, R = q.results || {}, W = q.wrong || {};
+    var total = QZ ? Object.keys(QZ.questions).length : 54;
+    var solved = Object.keys(R).filter(function (k) { return R[k] && R[k].correct > 0; }).length;
+    var open = Object.keys(W).filter(function (k) { return W[k] && !W[k].resolved; });
+    open.sort(function (a, b) { return num(W[b].count) - num(W[a].count) || num(W[b].at) - num(W[a].at); });
+    return { answered: Object.keys(R).length, solved: solved, total: total, open: open, W: W };
+  }
+  function weakTopics() {
+    var s = quizStats(), t = {};
+    s.open.forEach(function (id) { var q = QZ && QZ.questions[id]; var k = q ? q.t : 'etc'; t[k] = (t[k] || 0) + Math.max(1, num(s.W[id].count)); });
+    return t;
+  }
+  function topicName(k) { return (QZ && QZ.topics && QZ.topics[k]) || k; }
+
+  /* ---------- 다음 할 일 (규칙) ----------
+     1) 풀지 않은 오답이 있으면 → 오답 복습
+     2) 진행 중인 기관계가 있으면 → 이어서
+     3) 시작 안 한 기관계 중 순서상 첫 번째 → 시작
+     4) 모두 완료 → 오답이 가장 많았던 게임 다시 / 선배 노트 제보 */
+  function nextAction(st) {
+    var qs = quizStats();
+    if (qs.open.length) return { html: '틀리고 아직 다시 맞히지 못한 호흡계 문제가 <b>' + qs.open.length + '개</b> 있어요. 해설을 읽고 다시 풀어 보세요.', btn: '오답 보러 가기', go: function () { location.hash = '#review'; $('review').scrollIntoView({ behavior: 'smooth' }); } };
+    var i, u;
+    for (i = 0; i < UNITS.length; i++) { u = UNITS[i]; if (st[u.id].s === 1) return { html: '<b>' + u.name + '</b>을(를) 하다 멈췄어요. 이어서 끝내 보세요.', btn: u.name + ' 이어 하기', go: playUnit.bind(null, u.id) }; }
+    for (i = 0; i < UNITS.length; i++) { u = UNITS[i]; if (st[u.id].s === 0) return { html: '다음은 <b>' + u.name + '</b> 차례예요. (' + u.g + ')', btn: u.name + ' 시작', go: playUnit.bind(null, u.id) }; }
+    return { html: '여섯 범위를 모두 해 봤어요! 공부하며 헷갈렸던 점을 <b>선배 노트</b>로 남겨 후배들을 도와주세요.', btn: '헷갈린 개념 남기기', go: function () { openNote('confuse'); } };
+  }
+  function playUnit(id) { var u = UNIT[id]; if (u) play(u.game, u.ch); }
+
+  function renderLearn() {
+    var st = unitStatus(), lab = ['시작 전', '진행 중', '완료'];
+    $('mapGrid').innerHTML = UNITS.map(function (u) {
+      var s = st[u.id];
+      return '<button type="button" class="unit s' + s.s + '" data-unit="' + u.id + '"><span class="g">' + esc(u.g) + '</span><span class="nm">' + esc(u.name) + '</span>' +
+        '<span class="pg">' + esc(s.pg || '') + '</span><span class="st">' + lab[s.s] + '</span></button>';
+    }).join('');
+    $('mapGrid').querySelectorAll('[data-unit]').forEach(function (b) { b.addEventListener('click', function () { playUnit(b.getAttribute('data-unit')); }); });
+    var nx = nextAction(st);
+    $('nextBox').innerHTML = '<p>' + nx.html + '</p><button type="button" class="play">' + esc(nx.btn) + ' →</button>';
+    $('nextBox').querySelector('button').addEventListener('click', nx.go);
+
+    // 오답 복습
+    var qs = quizStats(), wt = weakTopics(), keys = Object.keys(wt).sort(function (a, b) { return wt[b] - wt[a]; }), mx = keys.length ? wt[keys[0]] : 1;
+    $('wTopics').innerHTML = keys.length ? keys.slice(0, 6).map(function (k) {
+      return '<li><span>' + esc(topicName(k)) + '</span><span class="c">' + wt[k] + '회</span><span class="bar"><i style="width:' + Math.round(wt[k] / mx * 100) + '%"></i></span></li>';
+    }).join('') : '<li><span>' + (qs.answered ? '남은 오답이 없어요. 잘했어요!' : '아직 푼 문제가 없어요.') + '</span></li>';
+    if (!qs.open.length) {
+      $('wList').innerHTML = '<li class="emptybox" style="list-style:none">' + (qs.answered ? '호흡계 문제 ' + qs.solved + '개를 맞혔고, 남은 오답이 없어요.' : '호흡계(BODY QUEST 3장)의 퀴즈를 풀면 틀린 문제가 여기에 모여요.') +
+        '<div class="cta" style="justify-content:center"><button type="button" class="b" data-goresp>호흡계 열기</button></div></li>';
+    } else {
+      $('wList').innerHTML = qs.open.slice(0, 8).map(function (id) {
+        var q = QZ && QZ.questions[id], c = num(qs.W[id].count);
+        if (!q) return '';
+        return '<li><span class="cnt">' + c + '번 틀림</span><div class="tp">' + esc(topicName(q.t)) + ' · ' + (['', '기초', '보통', '심화'][q.lv] || '') + '</div>' +
+          '<p class="qq">' + esc(q.q) + '</p><details><summary>정답과 해설 보기</summary><p class="ans">정답: <b>' + esc(q.a) + '</b></p><p class="exp">' + esc(q.exp) + '</p></details></li>';
+      }).join('') + (qs.open.length > 8 ? '<li class="emptybox" style="list-style:none">외 ' + (qs.open.length - 8) + '문제는 게임 안 오답 노트에서 볼 수 있어요.</li>' : '') +
+        '<li style="list-style:none;padding:0;border:0;background:none"><div class="cta"><button type="button" class="a" data-goresp>호흡계에서 다시 풀기</button></div></li>';
+    }
+    $('wList').querySelectorAll('[data-goresp]').forEach(function (b) { b.addEventListener('click', function () { playUnit('respiratory'); }); });
+    renderPick();
+  }
+
+  /* ---------- 오늘 뭐부터? (규칙 기반 추천) ---------- */
+  var F = { goal: null, unit: null, time: null };
+  document.querySelectorAll('.opts[data-q]').forEach(function (g) {
+    var q = g.getAttribute('data-q');
+    g.querySelectorAll('button').forEach(function (b) {
+      b.addEventListener('click', function () {
+        F[q] = F[q] === b.getAttribute('data-v') ? null : b.getAttribute('data-v');
+        g.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-v') === F[q] ? 'true' : 'false'); });
+        renderPick();
+      });
+    });
+  });
+  function recommend() {
+    var st = unitStatus(), qs = quizStats(), unit = F.unit, why = [];
+    if (!F.goal && !unit) return null;
+    if (F.goal === 'review') {
+      if (qs.open.length) return { title: '호흡계 오답 ' + qs.open.length + '문제', desc: '해설을 먼저 읽고, 호흡계 퀴즈에서 다시 맞혀 오답을 지워요.', go: function () { $('review').scrollIntoView({ behavior: 'smooth' }); }, btn: '오답 복습 보기',
+        why: ['목적이 ‘복습’이고, 다시 맞히지 못한 오답이 남아 있어요.', unit && unit !== 'respiratory' ? UNIT[unit].name + ' 오답 기록은 아직 지원하지 않아 호흡계를 보여 드려요.' : ''] };
+      unit = unit || 'respiratory';
+      why.push(qs.answered ? '남은 오답이 없어요. 아직 안 푼 문제로 넘어가요.' : '아직 오답 기록이 없어요. 문제별 기록이 남는 호흡계 퀴즈부터 풀어 보세요.');
+    }
+    if (!unit) { // 목적만 고른 경우: 진행 중 → 시작 전 순서
+      for (var i = 0; i < UNITS.length && !unit; i++) if (st[UNITS[i].id].s === 1) unit = UNITS[i].id;
+      for (i = 0; i < UNITS.length && !unit; i++) if (st[UNITS[i].id].s === 0) unit = UNITS[i].id;
+      unit = unit || 'respiratory';
+      why.push('범위를 고르지 않아 학습 지도에서 ' + (st[unit].s === 1 ? '하다 멈춘' : '아직 시작하지 않은') + ' 곳을 골랐어요.');
+    }
+    var u = UNIT[unit], s = st[unit];
+    var desc = {
+      digestive: '우주선을 타고 구강부터 큰창자까지 이동하며 각 구간의 구조와 기능을 익혀요.',
+      circulatory: '심장 박동 리듬에 맞춰 입력하고, 리듬 사이사이 순환계 문제를 풀어요.',
+      respiratory: '공기의 이동 경로를 따라 달리고, 54개 문제의 정답·오답이 기록돼 오답 노트로 복습할 수 있어요.',
+      urinary: '콩팥 → 요관 → 방광 → 요도 네 구역을 차례로 완성해요.',
+      nerve: '신호가 되어 신경 경로를 달려요. 문제를 맞힐수록 빨라져요.',
+      skeleton: '지하 연구소에서 뼈대 관련 퍼즐을 풀어야 탈출할 수 있어요.'
+    }[unit];
+    if (F.goal === 'first') why.push('처음 배울 때는 구조를 순서대로 따라가는 게임이 좋아요.');
+    if (F.goal === 'exam') why.push(unit === 'respiratory' ? '호흡계는 문제별 기록이 남아 시험 대비에 가장 알맞아요.' : '시험 대비라면 끝까지 완료해서 문제를 모두 만나 보세요.');
+    if (s.s === 2) why.push('이 범위는 이미 완료했어요. 다시 하면 기록을 올릴 수 있어요.');
+    if (s.s === 1) why.push('하다 멈춘 기록이 있어요: ' + s.pg + '.');
+    if (F.time === 'short') why.push('시간이 짧으면 한 장(챕터)이나 한 구간만 끝내고 학습 지도에서 확인하세요.');
+    if (F.time === 'long') why.push(u.game === 'bodyquest' ? '시간이 넉넉하면 이 장을 마친 뒤 다음 장으로 바로 이어 가세요.' : '시간이 넉넉하면 끝까지 완료한 뒤 오답 복습까지 해 보세요.');
+    return { title: u.name + ' · ' + u.g, desc: desc, why: why, btn: (s.s === 1 ? '이어 하기' : s.s === 2 ? '다시 하기' : '바로 시작'), go: playUnit.bind(null, unit) };
+  }
+  function renderPick() {
+    var r = recommend(), el = $('pick');
+    if (!r) { el.innerHTML = '<div><span class="t">추천</span><h3>왼쪽에서 골라 주세요</h3><p>목적이나 범위 중 하나만 골라도 바로 추천해 드려요.</p></div>'; return; }
+    el.innerHTML = '<div><span class="t">이것부터 하세요</span><h3>' + esc(r.title) + '</h3><p>' + esc(r.desc) + '</p><ul>' +
+      r.why.filter(Boolean).map(function (w) { return '<li>' + esc(w) + '</li>'; }).join('') + '</ul></div>' +
+      '<div><div class="row"><button type="button" class="play">' + esc(r.btn) + ' →</button></div><p class="why">추천 규칙: 목적 · 범위 · 시간과 이 기기의 게임 기록만 보고 정해요.</p></div>';
+    el.querySelector('.play').addEventListener('click', r.go);
+  }
+
+  /* ---------- 선배 노트 (학생 제보 → 전공 검토 → 공개) ---------- */
+  var NOTE_OUT = 'cheomdan_notes_outbox', NT = { confuse: '헷갈린 개념', idea: '문제 제안', error: '오류 신고', review: '체험 후기', wish: '추가 희망 콘텐츠' };
+  var UN = { digestive: '소화계', circulatory: '순환계', respiratory: '호흡계', urinary: '배설계', nerve: '신경계', skeleton: '뼈대', muscle: '근육', etc: '기타' };
+  var LB = {
+    confuse: ['무엇이 헷갈렸나요?', '어떻게 이해했나요? 외우는 요령이 있다면 적어 주세요. (선택)'],
+    idea: ['어떤 문제를 만들면 좋을까요?', '정답과 이유 (선택)'],
+    error: ['어느 게임, 어느 화면에서 무엇이 틀렸나요?', '맞는 내용은 무엇인가요? 근거(교재 쪽수 등)가 있으면 적어 주세요. (선택)'],
+    review: ['게임을 해 보니 어땠나요?', '불편했던 점이나 바라는 점 (선택)'],
+    wish: ['어떤 내용이 추가되면 좋겠나요?', '그 내용이 필요한 이유 (선택)']
+  };
+  function noteType() { var c = document.querySelector('input[name="nt"]:checked'); return c ? c.value : 'confuse'; }
+  function syncNoteLabels() { var l = LB[noteType()]; $('nTextLb').textContent = l[0]; $('nHowLb').textContent = l[1]; }
+  document.querySelectorAll('input[name="nt"]').forEach(function (r) { r.addEventListener('change', syncNoteLabels); });
+  function openNote(type) {
+    var r = document.querySelector('input[name="nt"][value="' + (type || 'confuse') + '"]'); if (r) r.checked = true;
+    syncNoteLabels(); $('noteErr').textContent = '';
+    $('noteM').classList.add('open'); setTimeout(function () { $('nText').focus(); }, 50);
+  }
+  document.querySelectorAll('[data-note]').forEach(function (b) { b.addEventListener('click', function () { openNote(b.getAttribute('data-note')); }); });
+  $('noteCancel').addEventListener('click', function () { $('noteM').classList.remove('open'); });
+  function outbox() { var a = readJSON(NOTE_OUT); return Array.isArray(a) ? a : []; }
+  function postNote(n) {
+    var url = rankUrl(); if (!url) return Promise.reject();
+    return fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(Object.assign({ action: 'note' }, n)) });
+  }
+  function flushOutbox() {
+    var a = outbox(); if (!a.length || !rankUrl()) return;
+    var n = a[0];
+    postNote(n).then(function () { var b = outbox().filter(function (x) { return x.id !== n.id; }); try { localStorage.setItem(NOTE_OUT, JSON.stringify(b)); } catch (e) {} renderNotes(); if (b.length) flushOutbox(); }).catch(function () {});
+  }
+  $('noteForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var text = String($('nText').value || '').trim().slice(0, 500), how = String($('nHow').value || '').trim().slice(0, 500);
+    if (text.length < 5) { $('noteErr').textContent = '내용을 5글자 이상 적어 주세요.'; $('nText').focus(); return; }
+    if (!$('nAgree').checked) { $('noteErr').textContent = '활용 동의에 체크해 주세요.'; return; }
+    var n = { id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), type: noteType(), unit: $('nUnit').value, text: text, how: how, year: $('nYear').value, at: Date.now() };
+    var a = outbox(); a.push(n); try { localStorage.setItem(NOTE_OUT, JSON.stringify(a.slice(-50))); } catch (er) {}
+    $('nText').value = ''; $('nHow').value = ''; $('nAgree').checked = false;
+    $('noteM').classList.remove('open');
+    toast(rankUrl() ? '보냈어요! 전공 검토 후 공개돼요.' : '이 기기에 저장했어요. 온라인 연결 후 자동으로 보내져요.');
+    flushOutbox(); renderNotes();
+  });
+  var NOTES = null;
+  function loadNotes() {
+    var url = rankUrl(); if (!url) { NOTES = null; renderNotes(); return; }
+    fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'action=notes&t=' + Date.now()).then(function (r) { return r.json(); })
+      .then(function (d) { NOTES = Array.isArray(d && d.notes) ? d.notes : []; renderNotes(); })
+      .catch(function () { NOTES = null; renderNotes(); });
+  }
+  function renderNotes() {
+    var ob = outbox().length;
+    $('noteSrc').textContent = (rankUrl() ? '제보는 구글 시트로 모여 검토를 기다려요.' : '아직 온라인 시트가 연결되지 않아 제보가 이 기기에 저장돼요.') + (ob ? ' 보내지 못한 제보 ' + ob + '개가 대기 중이에요.' : '');
+    if (!NOTES || !NOTES.length) {
+      $('notes').innerHTML = '<li class="emptybox">' + (NOTES ? '아직 검토를 통과한 노트가 없어요.' : '검토를 통과한 노트가 이곳에 올라와요.') + '<br>공부하며 헷갈렸던 첫 번째 사례를 남겨 주세요.</li>';
+      return;
+    }
+    $('notes').innerHTML = NOTES.slice(0, 12).map(function (n) {
+      return '<li><div class="meta">' + esc(NT[n.type] || '노트') + (n.unit ? ' · ' + esc(UN[n.unit] || n.unit) : '') + (n.year ? ' · ' + esc(n.year) + ' 제보' : '') + (n.reviewer ? ' · 검토: ' + esc(n.reviewer) : '') + '</div>' +
+        '<p class="said">“' + esc(n.text) + '”</p>' + (n.fix ? '<p class="fix"><b>검토 후 정리</b> ' + esc(n.fix) + '</p>' : '') + '</li>';
+    }).join('');
+  }
+
+  /* ---------- 교수자 보기 (익명 집계) ---------- */
+  $('btnTeach').addEventListener('click', function () {
+    $('teach').classList.add('open');
+    var url = rankUrl();
+    $('tStat').innerHTML = ''; $('tTopics').innerHTML = ''; $('tNotes').textContent = '';
+    if (!url) { $('teachSrc').textContent = '온라인 순위(구글 시트)를 먼저 연결해야 여러 학생의 집계를 볼 수 있어요. 아래 ‘선생님 설정’에서 연결하세요.'; return; }
+    $('teachSrc').textContent = '불러오는 중…';
+    fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'action=stats&t=' + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+      if (!d || !d.ok) throw 0;
+      $('teachSrc').textContent = '이름 없이 집계된 숫자만 보여요. 기준: 연결된 시트에 기록을 보낸 학생.';
+      $('tStat').innerHTML = '<div><b>' + fmt(d.players) + '</b><small>기록한 학생</small></div><div><b>' + fmt(d.weakPlayers) + '</b><small>오답이 남은 학생</small></div><div><b>' + fmt(d.notesTotal) + '</b><small>받은 제보</small></div>';
+      var t = d.topics || {}, ks = Object.keys(t).sort(function (a, b) { return t[b] - t[a]; }), mx = ks.length ? t[ks[0]] : 1;
+      $('tTopics').innerHTML = ks.length ? ks.slice(0, 6).map(function (k) { return '<li><span>' + esc(topicName(k)) + '</span><span class="c">' + fmt(t[k]) + '회</span><span class="bar"><i style="width:' + Math.round(t[k] / mx * 100) + '%"></i></span></li>'; }).join('') : '<li><span>아직 모인 오답이 없어요.</span></li>';
+      var ns = d.notesByStatus || {};
+      $('tNotes').textContent = Object.keys(ns).length ? Object.keys(ns).map(function (k) { return k + ' ' + ns[k] + '건'; }).join(' · ') : '아직 제보가 없어요.';
+    }).catch(function () { $('teachSrc').textContent = '집계를 불러오지 못했어요. 시트의 Apps Script를 새 버전(apps-script/Code.gs)으로 다시 배포했는지 확인하세요.'; });
+  });
+  $('teachClose').addEventListener('click', function () { $('teach').classList.remove('open'); });
+
   /* ---------- 시작 ---------- */
-  capture(); render(); loadOnline();
+  capture(); render(); loadOnline(); loadQuiz(); renderNotes(); loadNotes(); flushOutbox();
   var m = /play=(\w+)/.exec(location.hash);
   if (!me()) { if (m && GAMES[m[1]]) afterLogin = function () { play(m[1]); }; openLogin(false); }
   else if (m && GAMES[m[1]]) play(m[1]);
