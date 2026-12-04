@@ -308,6 +308,8 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
 .gcard::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(13,10,40,.85)); }
 .gcard .nm { position: absolute; left: 22px; bottom: 16px; z-index: 1; font-family: var(--display); font-size: clamp(24px, 3vw, 36px); line-height: 1; }
 .gcard .gr { position: absolute; right: 16px; bottom: 14px; z-index: 1; display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 10px; border-radius: 12px; font-family: var(--display); font-size: 24px; background: rgba(13,10,40,.75); border: 2px solid currentColor; }
+.gcard .subj { position: absolute; left: 18px; top: 16px; z-index: 1; padding: 6px 14px; border-radius: 99px; font-size: 15px; font-weight: 800; color: #1a1040; background: var(--acc, var(--xray)); box-shadow: 0 4px 14px rgba(0,0,0,.35); opacity: 0; transform: translateY(-6px); transition: opacity .2s, transform .2s; }
+.gcard.sel .subj { opacity: 1; transform: none; }
 .g-S { color: var(--gold); } .g-A { color: #7dffc6; } .g-B { color: var(--xray); } .g-C { color: var(--lav); } .g-D { color: var(--signal); }
 .gc-bq { --acc: var(--gold); } .gc-nr { --acc: var(--xray); background: radial-gradient(circle at 70% 35%, #3b2a9e, #160f45 70%); } .gc-ae { --acc: var(--signal); }
 .hfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 clamp(16px, 4vw, 48px) 22px; }
@@ -383,9 +385,9 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <button type="button" class="hbtn" id="hGear" aria-label="설정"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </div>
   <div class="rail" id="rail" role="listbox" aria-label="게임">
-    <button type="button" class="gcard gc-bq" role="option" data-g="bodyquest"><img src="hub/art/bq_bg.webp" alt="" /><img class="art2" src="hub/art/bq_ship.webp" alt="" style="right:6%;top:8%;width:46%" /><span class="nm">BODY QUEST</span></button>
-    <button type="button" class="gcard gc-nr" role="option" data-g="nerve"><img class="art2" src="hub/art/nr_axon.webp" alt="" style="left:-4%;bottom:10%;width:108%" /><img class="art2" src="hub/art/nr_star.webp" alt="" style="right:10%;top:10%;width:34%" /><span class="nm">NERVE RUNNER</span></button>
-    <button type="button" class="gcard gc-ae" role="option" data-g="escape"><img src="hub/art/escape_bg.webp" alt="" /><span class="nm">ANATOMY ESCAPE</span></button>
+    <button type="button" class="gcard gc-bq" role="option" data-g="bodyquest"><img src="hub/art/bq_bg.webp" alt="" /><img class="art2" src="hub/art/bq_ship.webp" alt="" style="right:6%;top:8%;width:46%" /><span class="subj">생리학</span><span class="nm">BODY QUEST</span></button>
+    <button type="button" class="gcard gc-nr" role="option" data-g="nerve"><img class="art2" src="hub/art/nr_axon.webp" alt="" style="left:-4%;bottom:10%;width:108%" /><img class="art2" src="hub/art/nr_star.webp" alt="" style="right:10%;top:10%;width:34%" /><span class="subj">신경해부생리학</span><span class="nm">NERVE RUNNER</span></button>
+    <button type="button" class="gcard gc-ae" role="option" data-g="escape"><img src="hub/art/escape_bg.webp" alt="" /><span class="subj">해부학</span><span class="nm">ANATOMY ESCAPE</span></button>
   </div>
   <div class="hfoot">
     <div class="dock">
