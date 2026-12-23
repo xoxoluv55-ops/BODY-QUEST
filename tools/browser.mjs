@@ -47,7 +47,7 @@ export async function launch() {
   const send = (method, params = {}, sessionId) => new Promise((r, j) => { wait.set(++id, { r, j }); sock.send(JSON.stringify({ id, method, params, sessionId })); });
 
   /* 새 창(기록이 비어 있는 별도 공간) 하나 */
-  async function open(url, { width = 1280, height = 720, mobile = false, storage = {} } = {}) {
+  async function open(url, { width = 1280, height = 720, mobile = false, storage = {}, offline = false } = {}) {
     const { browserContextId } = await send('Target.createBrowserContext');
     const { targetId } = await send('Target.createTarget', { url: 'about:blank', browserContextId });
     const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true });
@@ -60,6 +60,7 @@ export async function launch() {
       if (m.method === 'Network.loadingFinished' && urls.get(p.requestId)?.startsWith('http://127.0.0.1')) page.bytes += p.encodedDataLength;
     });
     await S('Page.enable'); await S('Runtime.enable'); await S('Network.enable');
+    if (offline) await S('Network.setBlockedURLs', { urls: ['*://*.jsdelivr.net/*', '*://*.googleapis.com/*', '*://*.gstatic.com/*'] }); // 외부 서버가 막힌 상황
     await S('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile });
     if (mobile) await S('Emulation.setTouchEmulationEnabled', { enabled: true });
     await S('Page.addScriptToEvaluateOnNewDocument', { source: `if(!sessionStorage.bqT){sessionStorage.bqT=1;const s=${JSON.stringify(storage)};for(const k in s)localStorage.setItem(k,JSON.stringify(s[k]))}` });

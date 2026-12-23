@@ -542,12 +542,19 @@ body.touch .cs-badge{min-height:40px}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
 
 </style>
-<!-- 의존성: Three.js r170 (ES 모듈, jsDelivr CDN). 버전은 여기 한 곳에서만 관리한다. -->
-<script type="importmap">
-{ "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-} }
+<!-- 의존성: Three.js r170 (ES 모듈). 버전은 여기 한 곳에서만 관리한다.
+     사이트에서는 저장소의 vendor/ 파일을 쓰고, 파일을 더블클릭해 열 때만(브라우저가 옆 파일을 막음) jsDelivr CDN을 쓴다.
+     addons는 CHARACTER_MODEL_URL에 GLB 모델을 넣을 때만 받는다. -->
+<script>
+{
+  const cdn = "https://cdn.jsdelivr.net/npm/three@0.170.0/", map = document.createElement("script");
+  map.type = "importmap";
+  map.textContent = JSON.stringify({ imports: {
+    "three": location.protocol === "file:" ? cdn + "build/three.module.min.js" : "./vendor/three-0.170.0.module.min.js",
+    "three/addons/": cdn + "examples/jsm/"
+  } });
+  document.currentScript.after(map);
+}
 </script>
 </head>
 <body>

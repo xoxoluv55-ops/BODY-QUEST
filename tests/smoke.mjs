@@ -28,6 +28,16 @@ for (const [g, ready] of [['digestive', "document.querySelector('#root')?.childr
       clean(p); await p.close();
     });
 
+test('호흡계: 외부 서버가 막혀도 3D 화면이 열림', async () => {
+  const p = await br.open(srv.url + G + 'respiratory.html', { offline: true });
+  await p.until("[...document.querySelectorAll('button')].some(b=>/START/.test(b.textContent)&&b.offsetWidth)"); await sleep(1500);
+  if (shots) await p.shot(path.join(shots, 'respiratory-offline.png'));
+  clean(p);
+  const used = await p.eval("performance.getEntriesByType('resource').filter(r=>/three/.test(r.name)&&r.decodedBodySize).map(r=>new URL(r.name).pathname)");
+  assert.deepEqual(used, [G + 'vendor/three-0.170.0.module.min.js']);
+  await p.close();
+});
+
 test('첫 화면과 BODY QUEST 연결 화면 열림', async () => {
   const p = await br.open(srv.url + '/', { storage: PLAYER });
   await p.until("document.querySelectorAll('#mapGrid button').length===6"); clean(p); await p.close();

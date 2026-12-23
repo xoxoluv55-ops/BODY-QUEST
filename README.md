@@ -14,6 +14,7 @@
 - 점수는 각 게임이 브라우저에 저장한 기록을 읽어 계산합니다. 계산 방법은 사이트의 '점수는 이렇게 계산해요'에 있습니다.
 - 여러 기기 순위를 하나로 모으려면 `apps-script/README.md`를 따라 구글 시트를 연결하세요.
 - NERVE RUNNER와 ANATOMY ESCAPE는 jejutest 저장소의 페이지 설정을 그대로 사용합니다. 그쪽 Pages 설정을 바꾸면 링크도 함께 바꿔야 합니다.
+- 호흡계의 3D 부품 Three.js r170은 `bodyquest/games/vendor/`에 넣어 두었습니다. 수정하지 않은 원본이며 사용 허락(MIT)은 같은 폴더의 `LICENSE-three.txt`에 있습니다.
 
 ## 고친 뒤 자동 검사
 
