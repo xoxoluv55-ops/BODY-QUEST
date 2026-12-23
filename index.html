@@ -542,7 +542,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <div class="review">
       <div>
         <ul class="topics" id="wTopics"></ul>
-        <p class="honest">지금은 문제별 정답·오답이 저장되는 <b>호흡계(LUNG PARKOUR)</b> 문제 54개만 모아요. 다른 게임의 오답 기록은 <a href="#roadmap">개발 예정</a>이에요.</p>
+        <p class="honest">지금은 문제별 오답이 저장되는 <b>호흡계</b> 문제 54개와 <b>배설계</b> 문제 35개를 모아요. 다른 게임의 오답 기록은 <a href="#roadmap">개발 예정</a>이에요.</p>
       </div>
       <ul class="wq" id="wList"></ul>
     </div>
@@ -609,8 +609,8 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <h2 id="roadTitle">지금 되는 것과 앞으로 할 것</h2>
     <p class="sub">공모전 제출 시점(2026년 12월 4일) 기준이에요.</p>
     <div class="roadmap">
-      <div><b>✅ 지금 작동해요</b>세 게임 플레이 · 이름 로그인과 순위표 · 목적별 시작 추천(규칙 기반) · 기관계별 학습 지도 · 호흡계 오답 복습 · 헷갈린 개념/문제 제안/오류 신고/후기 제보 · 검토 승인된 제보만 공개 · 교수자용 익명 집계(온라인 연결 시)</div>
-      <div><b>🛠 개발 예정</b>소화·순환·배설계와 NERVE RUNNER·ANATOMY ESCAPE의 문제별 오답 기록 · 승인된 선배 노트를 게임 문제로 자동 반영 · 여러 기기 기록 합치기(계정) · 학습 기록을 바탕으로 한 AI 맞춤 해설</div>
+      <div><b>✅ 지금 작동해요</b>세 게임 플레이 · 이름 로그인과 순위표 · 목적별 시작 추천(규칙 기반) · 기관계별 학습 지도 · 호흡계·배설계 오답 복습 · 헷갈린 개념/문제 제안/오류 신고/후기 제보 · 검토 승인된 제보만 공개 · 교수자용 익명 집계(온라인 연결 시)</div>
+      <div><b>🛠 개발 예정</b>소화·순환계와 NERVE RUNNER·ANATOMY ESCAPE의 문제별 오답 기록 · 승인된 선배 노트를 게임 문제로 자동 반영 · 여러 기기 기록 합치기(계정) · 학습 기록을 바탕으로 한 AI 맞춤 해설</div>
     </div>
   </section>
 
@@ -695,7 +695,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <h2 id="teachTitle">교수자 보기</h2>
     <p id="teachSrc">이름 없이 집계된 숫자만 보여요.</p>
     <div class="tstat" id="tStat"></div>
-    <label>학생들이 많이 틀린 호흡계 주제</label>
+    <label>학생들이 많이 틀린 주제 (호흡계·배설계)</label>
     <ul class="topics" id="tTopics" style="margin-top:8px"></ul>
     <label>제보 처리 현황</label>
     <p id="tNotes" style="margin-top:6px"></p>
@@ -993,10 +993,13 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
   }
 
   /* ---------- 호흡계 문제 데이터 (hub/data/respiratory-quiz.json, 게임 파일에서 추출) ---------- */
-  var QZ = null;
+  var QZ = null, UQ = null; // 호흡계, 배설계
   function loadQuiz() {
     fetch('hub/data/respiratory-quiz.json').then(function (r) { return r.json(); })
       .then(function (d) { QZ = d; renderLearn(); }).catch(function () { QZ = { topics: {}, questions: {} }; renderLearn(); });
+    // 배설계 문제 (hub/data/urinary-quiz.json, tools/extract-urinary-quiz.mjs 로 게임 파일에서 추출)
+    fetch('hub/data/urinary-quiz.json').then(function (r) { return r.json(); })
+      .then(function (d) { UQ = d; renderLearn(); }).catch(function () { UQ = { topics: {}, questions: {} }; renderLearn(); });
   }
   function quizStats() {
     var l = readJSON('lungParkour.save.v1') || {}, q = l.quiz || {}, R = q.results || {}, W = q.wrong || {};
@@ -1006,12 +1009,26 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     open.sort(function (a, b) { return num(W[b].count) - num(W[a].count) || num(W[b].at) - num(W[a].at); });
     return { answered: Object.keys(R).length, solved: solved, total: total, open: open, W: W };
   }
+  /* 아직 다시 맞히지 못한 오답 모음: 호흡계(lungParkour.save.v1) + 배설계(bq_urinary_v1 의 wrong) */
+  function openWrongs() {
+    var s = quizStats(), out = s.open.map(function (id) { return { unit: 'respiratory', q: QZ && QZ.questions[id], n: num(s.W[id].count), at: num(s.W[id].at) }; });
+    var W = (readJSON('bq_urinary_v1') || {}).wrong;
+    if (W && typeof W === 'object') Object.keys(W).forEach(function (id) {
+      var q = UQ && UQ.questions[id];
+      if (UQ && !q) return; // 게임에서 없어진 문제
+      out.push({ unit: 'urinary', q: q, n: num(W[id] && W[id].n), at: num(W[id] && W[id].ts) });
+    });
+    return out.sort(function (a, b) { return b.n - a.n || b.at - a.at; });
+  }
+  function wrongLabel(list) { // 예: 호흡계·배설계
+    return ['respiratory', 'urinary'].filter(function (u) { return list.some(function (w) { return w.unit === u; }); }).map(function (u) { return UNIT[u].name; }).join('·');
+  }
   function weakTopics() {
-    var s = quizStats(), t = {};
-    s.open.forEach(function (id) { var q = QZ && QZ.questions[id]; var k = q ? q.t : 'etc'; t[k] = (t[k] || 0) + Math.max(1, num(s.W[id].count)); });
+    var t = {};
+    openWrongs().forEach(function (w) { var k = w.q ? w.q.t : 'etc'; t[k] = (t[k] || 0) + Math.max(1, w.n); });
     return t;
   }
-  function topicName(k) { return (QZ && QZ.topics && QZ.topics[k]) || k; }
+  function topicName(k) { return (QZ && QZ.topics && QZ.topics[k]) || (UQ && UQ.topics && UQ.topics[k]) || k; }
 
   /* ---------- 다음 할 일 (규칙) ----------
      1) 풀지 않은 오답이 있으면 → 오답 복습
@@ -1019,8 +1036,8 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
      3) 시작 안 한 기관계 중 순서상 첫 번째 → 시작
      4) 모두 완료 → 오답이 가장 많았던 게임 다시 / 선배 노트 제보 */
   function nextAction(st) {
-    var qs = quizStats();
-    if (qs.open.length) return { html: '틀리고 아직 다시 맞히지 못한 호흡계 문제가 <b>' + qs.open.length + '개</b> 있어요. 해설을 읽고 다시 풀어 보세요.', btn: '오답 보러 가기', go: function () { location.hash = '#review'; $('review').scrollIntoView({ behavior: 'smooth' }); } };
+    var ow = openWrongs();
+    if (ow.length) return { html: '틀리고 아직 다시 맞히지 못한 ' + wrongLabel(ow) + ' 문제가 <b>' + ow.length + '개</b> 있어요. 해설을 읽고 다시 풀어 보세요.', btn: '오답 보러 가기', go: function () { location.hash = '#review'; $('review').scrollIntoView({ behavior: 'smooth' }); } };
     var i, u;
     for (i = 0; i < UNITS.length; i++) { u = UNITS[i]; if (st[u.id].s === 1) return { html: '<b>' + u.name + '</b>을(를) 하다 멈췄어요. 이어서 끝내 보세요.', btn: u.name + ' 이어 하기', go: playUnit.bind(null, u.id) }; }
     for (i = 0; i < UNITS.length; i++) { u = UNITS[i]; if (st[u.id].s === 0) return { html: '다음은 <b>' + u.name + '</b> 차례예요. (' + u.g + ')', btn: u.name + ' 시작', go: playUnit.bind(null, u.id) }; }
@@ -1041,23 +1058,23 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     $('nextBox').querySelector('button').addEventListener('click', nx.go);
 
     // 오답 복습
-    var qs = quizStats(), wt = weakTopics(), keys = Object.keys(wt).sort(function (a, b) { return wt[b] - wt[a]; }), mx = keys.length ? wt[keys[0]] : 1;
+    var qs = quizStats(), ow = openWrongs(), wt = weakTopics(), keys = Object.keys(wt).sort(function (a, b) { return wt[b] - wt[a]; }), mx = keys.length ? wt[keys[0]] : 1;
     $('wTopics').innerHTML = keys.length ? keys.slice(0, 6).map(function (k) {
       return '<li><span>' + esc(topicName(k)) + '</span><span class="c">' + wt[k] + '회</span><span class="bar"><i style="width:' + Math.round(wt[k] / mx * 100) + '%"></i></span></li>';
-    }).join('') : '<li><span>' + (qs.answered ? '남은 오답이 없어요. 잘했어요!' : '아직 푼 문제가 없어요.') + '</span></li>';
-    if (!qs.open.length) {
-      $('wList').innerHTML = '<li class="emptybox" style="list-style:none">' + (qs.answered ? '호흡계 문제 ' + qs.solved + '개를 맞혔고, 남은 오답이 없어요.' : '호흡계(BODY QUEST 3장)의 퀴즈를 풀면 틀린 문제가 여기에 모여요.') +
-        '<div class="cta" style="justify-content:center"><button type="button" class="b" data-goresp>호흡계 열기</button></div></li>';
+    }).join('') : '<li><span>' + (qs.answered ? '남은 오답이 없어요. 잘했어요!' : '아직 모인 오답이 없어요.') + '</span></li>';
+    var goBtn = function (u, c, t) { return '<button type="button" class="' + c + '" data-gounit="' + u + '">' + t + '</button>'; };
+    if (!ow.length) {
+      $('wList').innerHTML = '<li class="emptybox" style="list-style:none">' + (qs.answered ? '호흡계 문제 ' + qs.solved + '개를 맞혔고, 남은 오답이 없어요.' : '호흡계(BODY QUEST 3장)와 배설계(4장)의 퀴즈를 풀면 틀린 문제가 여기에 모여요.') +
+        '<div class="cta" style="justify-content:center">' + goBtn('respiratory', 'b', '호흡계 열기') + goBtn('urinary', 'b', '배설계 열기') + '</div></li>';
     } else {
-      $('wList').innerHTML = qs.open.slice(0, 8).map(function (id) {
-        var q = QZ && QZ.questions[id], c = num(qs.W[id].count);
-        if (!q) return '';
-        return '<li><span class="cnt">' + c + '번 틀림</span><div class="tp">' + esc(topicName(q.t)) + ' · ' + (['', '기초', '보통', '심화'][q.lv] || '') + '</div>' +
+      $('wList').innerHTML = ow.slice(0, 8).map(function (w) {
+        var q = w.q; if (!q) return '';
+        return '<li><span class="cnt">' + w.n + '번 틀림</span><div class="tp">' + esc(UNIT[w.unit].name) + ' · ' + esc(topicName(q.t)) + ' · ' + (['', '기초', '보통', '심화'][q.lv] || '') + '</div>' +
           '<p class="qq">' + esc(q.q) + '</p><details><summary>정답과 해설 보기</summary><p class="ans">정답: <b>' + esc(q.a) + '</b></p><p class="exp">' + esc(q.exp) + '</p></details></li>';
-      }).join('') + (qs.open.length > 8 ? '<li class="emptybox" style="list-style:none">외 ' + (qs.open.length - 8) + '문제는 게임 안 오답 노트에서 볼 수 있어요.</li>' : '') +
-        '<li style="list-style:none;padding:0;border:0;background:none"><div class="cta"><button type="button" class="a" data-goresp>호흡계에서 다시 풀기</button></div></li>';
+      }).join('') + (ow.length > 8 ? '<li class="emptybox" style="list-style:none">외 ' + (ow.length - 8) + '문제는 게임 안 오답 노트에서 볼 수 있어요.</li>' : '') +
+        '<li style="list-style:none;padding:0;border:0;background:none"><div class="cta">' + ['respiratory', 'urinary'].filter(function (u) { return ow.some(function (w) { return w.unit === u; }); }).map(function (u) { return goBtn(u, 'a', UNIT[u].name + '에서 다시 풀기'); }).join('') + '</div></li>';
     }
-    $('wList').querySelectorAll('[data-goresp]').forEach(function (b) { b.addEventListener('click', function () { playUnit('respiratory'); }); });
+    $('wList').querySelectorAll('[data-gounit]').forEach(function (b) { b.addEventListener('click', function () { playUnit(b.getAttribute('data-gounit')); }); });
     renderPick();
   }
 
@@ -1074,13 +1091,13 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     });
   });
   function recommend() {
-    var st = unitStatus(), qs = quizStats(), unit = F.unit, why = [];
+    var st = unitStatus(), qs = quizStats(), ow = openWrongs(), unit = F.unit, why = [];
     if (!F.goal && !unit) return null;
     if (F.goal === 'review') {
-      if (qs.open.length) return { title: '호흡계 오답 ' + qs.open.length + '문제', desc: '해설을 먼저 읽고, 호흡계 퀴즈에서 다시 맞혀 오답을 지워요.', go: function () { $('review').scrollIntoView({ behavior: 'smooth' }); }, btn: '오답 복습 보기',
-        why: ['목적이 ‘복습’이고, 다시 맞히지 못한 오답이 남아 있어요.', unit && unit !== 'respiratory' ? UNIT[unit].name + ' 오답 기록은 아직 지원하지 않아 호흡계를 보여 드려요.' : ''] };
+      if (ow.length) return { title: wrongLabel(ow) + ' 오답 ' + ow.length + '문제', desc: '해설을 먼저 읽고, 게임에서 다시 맞혀 오답을 지워요.', go: function () { $('review').scrollIntoView({ behavior: 'smooth' }); }, btn: '오답 복습 보기',
+        why: ['목적이 ‘복습’이고, 다시 맞히지 못한 오답이 남아 있어요.', unit && !ow.some(function (w) { return w.unit === unit; }) ? UNIT[unit].name + ' 오답은 모인 것이 없어 ' + wrongLabel(ow) + ' 오답을 보여 드려요.' : ''] };
       unit = unit || 'respiratory';
-      why.push(qs.answered ? '남은 오답이 없어요. 아직 안 푼 문제로 넘어가요.' : '아직 오답 기록이 없어요. 문제별 기록이 남는 호흡계 퀴즈부터 풀어 보세요.');
+      why.push(qs.answered ? '남은 오답이 없어요. 아직 안 푼 문제로 넘어가요.' : '아직 오답 기록이 없어요. 오답이 모이는 호흡계나 배설계 퀴즈부터 풀어 보세요.');
     }
     if (!unit) { // 목적만 고른 경우: 진행 중 → 시작 전 순서
       for (var i = 0; i < UNITS.length && !unit; i++) if (st[UNITS[i].id].s === 1) unit = UNITS[i].id;
@@ -1093,7 +1110,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
       digestive: '우주선을 타고 구강부터 큰창자까지 이동하며 각 구간의 구조와 기능을 익혀요.',
       circulatory: '심장 박동 리듬에 맞춰 입력하고, 리듬 사이사이 순환계 문제를 풀어요.',
       respiratory: '공기의 이동 경로를 따라 달리고, 54개 문제의 정답·오답이 기록돼 오답 노트로 복습할 수 있어요.',
-      urinary: '콩팥 → 요관 → 방광 → 요도 네 구역을 차례로 완성해요.',
+      urinary: '콩팥 → 요관 → 방광 → 요도 네 구역을 차례로 완성해요. 틀린 문제는 오답 노트에 모여요.',
       nerve: '신호가 되어 신경 경로를 달려요. 문제를 맞힐수록 빨라져요.',
       skeleton: '지하 연구소에서 뼈대 관련 퍼즐을 풀어야 탈출할 수 있어요.'
     }[unit];
