@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { ROOT, serve, launch, sleep } from '../tools/browser.mjs';
-import { extract, OUT } from '../tools/extract-urinary-quiz.mjs';
+import { extract, out, UNITS } from '../tools/extract-quiz.mjs';
 
 const G = '/bodyquest/games/', PHONE = { width: 812, height: 375, mobile: true }, TALL = { width: 375, height: 812, mobile: true };
 const PLAYER = { cheomdan_v1: { players: { '|시험': { name: '시험', cls: '', best: {} } }, current: '|시험', lastOwner: '|시험' } };
@@ -81,8 +81,25 @@ test('배설계: 세로 화면 안내가 나오고 닫힘', async () => {
   assert.equal(await q.eval("getComputedStyle(document.getElementById('turn')).display"), 'none'); await q.close();
 });
 
-test('배설계 문제 자료가 게임과 같음', async () => {
-  assert.equal(fs.readFileSync(OUT, 'utf8').replace(/\r\n/g, '\n'), await extract(br, srv.url), 'node tools/extract-urinary-quiz.mjs 를 다시 실행하세요');
+for (const u of UNITS) test(u + ' 문제 자료가 게임과 같음', async () => {
+  assert.equal(fs.readFileSync(out(u), 'utf8').replace(/\r\n/g, '\n'), await extract(u, br, srv.url), 'node tools/extract-quiz.mjs 를 다시 실행하세요');
+});
+
+test('순환계: 두 가지 퀴즈에서 틀리면 첫 화면 복습에 나오고, 다시 맞히면 사라짐', async () => {
+  const p = await br.open(srv.url + G + 'circulatory.html', { storage: PLAYER });
+  await p.until("typeof answerQuiz==='function'&&typeof __bqWrong==='function'");
+  // 게임의 실제 채점 함수를 부름: 체크포인트(answerQuiz)와 갈림길(resolveFork)
+  const cp = ok => p.eval(`(()=>{const q=QUIZ_BANK.find(q=>q.id==='s1c1');G.stage=G.stage||CONFIG.stages[0];G.chart=G.chart||{beatLen:.5,notes:[],events:[]};G.quiz={q,answered:false,final:false};answerQuiz(${ok}?q.answer:1);return 1})()`);
+  const fork = ok => p.eval(`(()=>{const q=QUIZ_BANK.find(q=>q.id==='s1f1');G.stage=G.stage||CONFIG.stages[0];G.chart=G.chart||{beatLen:.5,notes:[],events:[]};G.fork={q,slot:0,correctLane:0,notes:[]};resolveFork({fork:0,lane:${ok}?0:3,label:'왼심방'},false);return 1})()`);
+  await cp(false); await fork(false); await fork(false);
+  const go = u => p.eval(`location.href=${JSON.stringify(srv.url + u)}`);
+  const list = "[...document.querySelectorAll('#wList .qq')].map(e=>e.parentNode.textContent)";
+  await go('/'); await p.until(list + '.length===2');
+  assert.match((await p.eval(list))[0], /2번 틀림순환계 · 심장.*오른심방/s);
+  await go(G + 'circulatory.html'); await p.until("typeof answerQuiz==='function'&&typeof __bqWrong==='function'");
+  await cp(true); await fork(true);
+  assert.equal(await p.eval("localStorage.getItem('bq_wrong_v1')"), '{}');
+  clean(p); await p.close();
 });
 
 test('배설계에서 틀리면 첫 화면 복습에 나오고, 다시 맞히면 사라짐', async () => {

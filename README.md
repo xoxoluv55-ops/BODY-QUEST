@@ -19,6 +19,6 @@
 
 Node 22 이상과 Chrome(또는 Edge)이 있으면 바로 실행할 수 있습니다. PR을 올리면 GitHub에서도 자동으로 돌아갑니다.
 
-- `node tests/smoke.mjs` : 첫 화면과 네 게임이 오류 없이 열리는지, 소화계 단계와 엔딩이 열리는지, 배설계 오답이 첫 화면에 연결되는지 확인합니다. (끝까지 플레이하는 검사는 아닙니다.)
-- `node tools/extract-urinary-quiz.mjs` : 배설계 문제를 고친 뒤 실행하면 첫 화면 복습 자료를 다시 만듭니다.
+- `node tests/smoke.mjs` : 첫 화면과 네 게임이 오류 없이 열리는지, 소화계 단계와 엔딩이 열리는지, 틀린 문제가 첫 화면에 연결되는지 확인합니다. (끝까지 플레이하는 검사는 아닙니다.)
+- `node tools/extract-quiz.mjs` : 순환계·배설계 문제를 고친 뒤 실행하면 첫 화면 복습 자료를 다시 만듭니다.
 - `node tools/extract-art.mjs bodyquest/games/digestive.html` : 소화계 파일에 새로 들어간 큰 그림을 `bodyquest/games/art/`로 분리합니다.

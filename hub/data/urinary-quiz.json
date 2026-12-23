@@ -1,5 +1,5 @@
 {
- "source": "bodyquest/games/urinary.html 에서 자동 추출 (tools/extract-urinary-quiz.mjs)",
+ "source": "bodyquest/games/urinary.html 에서 자동 추출 (tools/extract-quiz.mjs)",
  "topics": {
   "urinary_kidney": "콩팥",
   "urinary_ureter": "요관",
