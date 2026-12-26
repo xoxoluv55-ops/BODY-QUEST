@@ -158,6 +158,8 @@ footer button { border: 0; background: none; padding: 0; color: var(--dim); text
   font-size: 12.5px; font-weight: 700; background: rgba(20, 15, 56, .78); color: #fff; opacity: .6; box-shadow: 0 3px 10px rgba(0,0,0,.4); }
 #exit:hover, #exit:focus-visible { opacity: 1; }
 #stage.ownTab #exit { display: none; }
+@media (max-width: 760px) { #stage.exitBar iframe { top: 30px; height: calc(100% - 30px); height: calc(100dvh - 30px); } #stage.exitBar #exit { opacity: .9; } }
+#tvPz.nw { width: max-content; } #tvPz.nw span { white-space: nowrap; }
 #veil { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 50% 40%, #2c2275, #0d0a28 70%); transition: opacity .4s; }
 #veil.hide { opacity: 0; pointer-events: none; }
 #veil h2 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 40px; }
@@ -315,7 +317,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
 .subjbar span::before { content: "과목"; font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 99px; background: rgba(26,16,64,.18); }
 @keyframes subjIn { from { opacity: 0; transform: translateY(-6px); } }
 .g-S { color: var(--gold); } .g-A { color: #7dffc6; } .g-B { color: var(--xray); } .g-C { color: var(--lav); } .g-D { color: var(--signal); }
-.gc-bq { --acc: var(--gold); } .gc-nr { --acc: var(--xray); background: radial-gradient(circle at 70% 35%, #3b2a9e, #160f45 70%); } .gc-ae { --acc: var(--signal); }
+.gc-bq { --acc: var(--gold); } .gc-nr { --acc: var(--xray); background: radial-gradient(circle at 70% 35%, #3b2a9e, #160f45 70%); } .gc-ae { --acc: var(--signal); } .gc-hr { --acc: #ffb648; } .gc-hr img { object-position: 62% 50%; }
 .hfoot { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 0 clamp(16px, 4vw, 48px) 22px; }
 .acts3 { display: flex; justify-content: center; gap: 12px; min-height: 56px; }
 .acts3 button { border: 0; border-radius: 99px; padding: 0 28px; height: 56px; font-weight: 800; font-size: 18px; transition: transform .12s; }
@@ -393,6 +395,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <button type="button" class="gcard gc-bq" role="option" data-g="bodyquest"><img src="hub/art/bq_bg.webp" alt="" /><img class="art2" src="hub/art/bq_ship.webp" alt="" style="right:6%;top:8%;width:46%" /><span class="subj">생리학</span><span class="nm">BODY QUEST</span></button>
     <button type="button" class="gcard gc-nr" role="option" data-g="nerve"><img class="art2" src="hub/art/nr_axon.webp" alt="" style="left:-4%;bottom:10%;width:108%" /><img class="art2" src="hub/art/nr_star.webp" alt="" style="right:10%;top:10%;width:34%" /><span class="subj">신경해부생리학</span><span class="nm">NERVE RUNNER</span></button>
     <button type="button" class="gcard gc-ae" role="option" data-g="escape"><img src="hub/art/escape_bg.webp" alt="" /><span class="subj">해부학</span><span class="nm">ANATOMY ESCAPE</span></button>
+    <button type="button" class="gcard gc-hr" role="option" data-g="homerun"><img src="hub/art/hr_card.webp" alt="" /><span class="subj">근골격계 · 임상</span><span class="nm">HOME RUN STAR</span></button>
   </div>
   <div class="hfoot">
     <div class="dock">
@@ -419,7 +422,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     <div class="set-row"><label for="sNrCtl">NERVE RUNNER 모바일 좌우 조작</label><select id="sNrCtl"><option value="buttons">◀ ▶ 버튼</option><option value="tap">화면 절반 누르기</option></select></div>
     <div class="set-row"><label for="sSens">호흡계 카메라 감도</label><output id="oSens"></output><input type="range" id="sSens" min="0.3" max="2.5" step="0.1" /></div>
     <div class="set-row"><label for="sInvY">호흡계 카메라 상하 반전</label><input type="checkbox" id="sInvY" /></div>
-    <p class="set-note">다음에 게임을 열 때부터 적용돼요. 순환계·배설계는 게임 안의 소리 설정을 따라요.</p>
+    <p class="set-note">다음에 게임을 열 때부터 적용돼요. 순환계·배설계와 HOME RUN STAR는 게임 안의 소리 설정을 따라요.</p>
     <div class="acts">
       <button type="button" class="btn-sub" id="setCfg">선생님 설정</button>
       <button type="submit" class="btn-main">저장</button>
@@ -597,7 +600,8 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
           <li>BODY QUEST: 소화계 스테이지 최고점 합 + 순환계 최고 총점 + 호흡계 스테이지·미션 최고점 합 + 배설계 구역 최고 랭크점 합</li>
           <li>NERVE RUNNER: 스테이지별 최고 점수의 합</li>
           <li>ANATOMY ESCAPE: 탈출한 챕터 × 1000 + 모은 기록 × 20 + 챕터마다 15분보다 빨리 탈출한 시간(초)</li>
-          <li>종합: 세 게임 점수의 합</li>
+          <li>종합: 위 세 게임 점수의 합</li>
+          <li>HOME RUN STAR: 종합 점수에 넣지 않아요. 기록과 학년 대항전 순위는 게임 안에서 볼 수 있어요.</li>
         </ul>
       </details>
       <p class="note" id="meNote">게임 기록은 이 기기에 저장돼요. 한 기기를 여러 명이 쓰면, 로그인한 사람이 플레이하는 동안 새로 올라간 점수만 그 사람 기록이 돼요.</p>
@@ -729,7 +733,9 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
   var GAMES = {
     bodyquest: { name: 'BODY QUEST', sub: '인체 속 우주 탐험', src: 'bodyquest/index.html', ownTab: true },
     nerve:     { name: 'NERVE RUNNER', sub: '신경해부생리 레이싱', src: '../jejutest/' },
-    escape:    { name: 'ANATOMY ESCAPE', sub: '해부학 탈출 프로젝트', src: '../jejutest/anatomy/' }
+    escape:    { name: 'ANATOMY ESCAPE', sub: '해부학 탈출 프로젝트', src: '../jejutest/anatomy/' },
+    /* 홈런 스타: 점수 체계가 달라 종합 순위(IDS)에는 넣지 않아요. 학년 대항전 순위는 게임 안에 따로 있어요. */
+    homerun:   { name: 'HOME RUN STAR', sub: '물리치료 야구 게임', src: 'homerun-star/', exitBar: true }
   };
   var IDS = ['bodyquest', 'nerve', 'escape'];
   var KEY = 'cheomdan_v1', CFG = 'cheomdan_rank_url';
@@ -897,7 +903,7 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
     cur = id;
     $('veilTitle').textContent = g.name; $('veilSub').textContent = g.sub; $('veilErr').style.display = 'none';
     veil.classList.remove('hide');
-    stage.classList.toggle('ownTab', !!g.ownTab);
+    stage.classList.toggle('ownTab', !!g.ownTab); stage.classList.toggle('exitBar', !!g.exitBar);
     stage.classList.add('open'); stage.setAttribute('aria-hidden', 'false');
     document.body.classList.add('playing');
     frame.src = g.src + (ch ? '#' + ch : '');
@@ -1413,7 +1419,13 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
       [5.5, '조작', TOUCH ? K('◎', 1) + ' 스캔' : K('Space', 1) + ' 스캔', [45, 62], 'scan'],
       [7.5, '조작', TOUCH ? K('E', 1) + ' 버튼으로 퍼즐' : K('E', 1) + ' 퍼즐 장치 작동', [70, 50], 'puzzle'],
       [10.5, '조작', '문이 열렸어요', [86, 45], 'door'],
-      [12.5, '성공', '', [50, 50], 'win', '탈출!', '탈출 시간으로 등급 (5분 이내 S)']] }
+      [12.5, '성공', '', [50, 50], 'win', '탈출!', '탈출 시간으로 등급 (5분 이내 S)']] },
+    homerun: { bg: 'hub/art/hr_card.webp', actor: '<span style="display:block;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f3ead8 60%,#b9a88c);box-shadow:0 0 22px #ffb648"></span>', steps: [
+      [0, '목표', '공을 치고 문제를 맞혀 점수를 내요', [24, 45]],
+      [3.5, '조작', (TOUCH ? K('꾹 누르기', 1) : K('Space', 1) + ' 꾹 누르기') + ' → 힘 모으기', [24, 45], 'charge'],
+      [6.5, '조작', '공이 올 때 손을 떼면 스윙!', [80, 14], 'swing'],
+      [8.5, '조작', '물리치료 문제를 풀어요', [80, 14], 'puzzle'],
+      [12.5, '성공', '', [50, 50], 'win', '홈런!', '2이닝 동안 상대보다 점수를 많이 내면 승리']] }
   };
   var tutGame = null, tutTimers = [], DUR = 15.5;
   function openTut(g) { tutGame = g; $('tut').classList.add('open'); runTut(); setTimeout(function () { $('tGo').focus(); }, 50); }
@@ -1456,8 +1468,11 @@ body.v3 > .wrap.open { display: block; position: fixed; inset: 0; z-index: 30; w
       tutTimers.push(setTimeout(function () { if (a) a.style.top = '36%'; popAt(50, 28, '정답!'); }, 1600));
     }
     if (kind === 'scan') { fx('<div style="position:absolute;left:45%;top:62%;width:10px;height:10px;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 0 rgba(130,233,255,.8);animation:scanR 1.4s ease-out 2"></div><style>@keyframes scanR{to{box-shadow:0 0 0 220px rgba(130,233,255,0)}}</style>'); tutTimers.push(setTimeout(function () { popAt(70, 42, '단서 발견'); fx('<div style="position:absolute;left:70%;top:50%;width:54px;height:54px;transform:translate(-50%,-50%);border-radius:12px;border:3px solid #82e9ff;box-shadow:0 0 18px #82e9ff"></div>'); }, 900)); }
+    if (kind === 'charge') { fx('<div id="tvPw" style="position:absolute;left:25%;right:25%;top:66%;height:18px;border-radius:9px;overflow:hidden;background:rgba(13,10,40,.8);border:2px solid rgba(255,255,255,.6)"><i style="display:block;height:100%;width:0;background:linear-gradient(90deg,#82e9ff,#ffd36b,#ff7fae);transition:width 2.6s linear"></i></div>'); setTimeout(function () { var w = $('tvPw'); if (w) w.firstChild.style.width = '94%'; }, 40); }
+    if (kind === 'swing') { var pw = $('tvPw'); if (pw) pw.remove(); popAt(50, 34, 'PERFECT!'); }
     if (kind === 'puzzle') {
       fx('<div id="tvPz" style="position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);display:flex;gap:8px;padding:12px;border-radius:14px;background:rgba(13,10,40,.9);border:1px solid rgba(255,255,255,.3)">' + ['위팔뼈', '노뼈', '자뼈'].map(function (b) { return '<span style="padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.12);font-weight:800">' + b + '</span>'; }).join('') + '</div>');
+      if (tutGame === 'homerun') $('tvPz').className = 'nw';
       tutTimers.push(setTimeout(function () { var pz = $('tvPz'); if (pz) { pz.style.borderColor = '#7dffc6'; pz.style.boxShadow = '0 0 20px #7dffc6'; } popAt(50, 28, '정답!'); }, 1700));
     }
     if (kind === 'door') { fx('<div style="position:absolute;left:86%;top:45%;width:12%;height:40%;transform:translate(-50%,-50%);border-radius:8px;background:rgba(125,255,198,.25);border:3px solid #7dffc6;box-shadow:0 0 30px #7dffc6"></div>'); var pz2 = $('tvPz'); if (pz2) pz2.remove(); }

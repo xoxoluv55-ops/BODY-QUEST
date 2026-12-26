@@ -10,6 +10,7 @@
 | BODY QUEST — 인체 속 우주 탐험 (소화→순환→호흡→배설) | `bodyquest/` (이 저장소) |
 | NERVE RUNNER | `../jejutest/` (xoxoluv55-ops/jejutest 저장소의 GitHub Pages) |
 | ANATOMY ESCAPE | `../jejutest/anatomy/` (같은 곳) |
+| HOME RUN STAR (홈런 스타) — 물리치료 야구 게임, 종합 순위에는 미포함 | `homerun-star/` (이 저장소) |
 
 - 점수는 각 게임이 브라우저에 저장한 기록을 읽어 계산합니다. 계산 방법은 사이트의 '점수는 이렇게 계산해요'에 있습니다.
 - 여러 기기 순위를 하나로 모으려면 `apps-script/README.md`를 따라 구글 시트를 연결하세요.
