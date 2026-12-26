@@ -7,9 +7,9 @@ import base64
 ART={n:'data:image/webp;base64,'+base64.b64encode(open(f'../art/{n}.webp','rb').read()).decode() for n in ['bg','body','hair','map','logo','play','resume','laurel','i_bat','i_cup','n_bat','n_book','n_bar','n_gear']}
 U=lambda n:'data:image/webp;base64,'+base64.b64encode(open(f'../art2/out/{n}.webp','rb').read()).decode()
 BATN=['wood','berry','cotton','rainbow','ice','fire','gold','space','galaxy','secret','league']
-ART2={n:U(n) for n in ['field','b_body','b_body_h','b_arm','ball','ball2','hit','hit_h','hitbg','win','win_h','winbg','cup','c1','c3']}
-ART3={n:U(n) for n in ['pit0','pit1','pit2']+[a+b for a in('so','hr','sl2','sl3','sl4') for b in('_bg','','_h')]+['bat_'+b for b in BATN]+[f'uni{g}{h}' for g in(1,2,3) for h in('','_h')]}
-BOX=json.load(open('../art2/out/box.json')); BOX['b_arm']=[370,360,470,250]; BOX={k:[round(x,1) for x in v] for k,v in BOX.items()}
+ART2={n:U(n) for n in ['field','b_body','b_body_h','ball','ball2','hit','hit_h','hitbg','win','win_h','winbg','cup','c1','c3']}
+ART3={n:U(n) for n in ['pit0','pit1','pit2','ask','ask_h','sl2_b','sl3_b','sl4_b']+[a+b for a in('so','hr','sl2','sl3','sl4') for b in('_bg','','_h')]+['bat_'+b for b in BATN]+[f'uni{g}{h}' for g in(1,2,3) for h in('','_h')]}
+BOX=json.load(open('../art2/out/box.json')); BOX={k:[round(x,1) for x in v] for k,v in BOX.items()}
 LART={n:U(n) for n in ['sky','dome','flag1','flag2']}
 bank=json.dumps(json.loads(r('quiz.json')),ensure_ascii=False,indent=0).replace('</','<\\/')
 html=f'''<!DOCTYPE html>
