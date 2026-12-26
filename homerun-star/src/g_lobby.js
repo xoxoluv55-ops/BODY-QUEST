@@ -4,10 +4,10 @@
 const Lobby = {
   W: 1672, H: 941, LOOP: 10, t: 0, px: 0, py: 0, tx: 0, ty: 0, blink: 0, next: 2.4, seq: [], ok: false,
   async init() {
-    const L = n => new Promise((res, rej) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.generateMipmaps = false; t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; res(t); }; i.onerror = rej; i.src = ART[n]; });
+    const L = n => new Promise((res, rej) => { const i = new Image(); i.onload = () => { const t = new THREE.Texture(i); t.colorSpace = THREE.NoColorSpace; t.premultiplyAlpha = true; t.generateMipmaps = MOB; t.magFilter = THREE.LinearFilter; t.minFilter = MOB ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.needsUpdate = true; res(t); }; i.onerror = rej; i.src = ART[n]; });
     const [bg, body, hair, map] = await Promise.all(['bg', 'body', 'hair', 'map'].map(L)), U = this.u = { p: { value: 0 }, t: { value: 0 }, map: { value: map }, blink: { value: 0 }, amp: { value: REDUCED ? .15 : 1 }, breath: { value: 0 } };
     const S = this.scene = new THREE.Scene(); this.cam = new THREE.OrthographicCamera(0, 1, 0, -1, -10, 10);
-    const VS = 'varying vec2 q;uniform vec4 box;void main(){q=box.xy+vec2(uv.x,1.-uv.y)*box.zw;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', G = 'precision highp float;varying vec2 q;uniform float p,t,blink,amp,breath;uniform sampler2D tex,map;uniform vec4 box;\n#define S(a,b,x) smoothstep(a,b,x)\nvec3 M(vec2 a){return texture2D(map,vec2(a.x/1672.,1.-a.y/941.)).rgb;}vec4 T(vec2 a){vec2 v=(a-box.xy)/box.zw;return texture2D(tex,vec2(v.x,1.-v.y));}\nvec2 head(vec2 a){float r=.0016*sin(p+.4);vec2 c=a-vec2(1120.,480.);return vec2(.9*sin(p+1.)-c.y*r,-1.7*breath+.5*sin(2.*p)+c.x*r);}\n';
+    const VS = 'varying vec2 q;uniform vec4 box;void main(){q=box.xy+vec2(uv.x,1.-uv.y)*box.zw;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', G = 'precision highp float;varying vec2 q;uniform float p,t,blink,amp,breath;uniform sampler2D tex,map;uniform vec4 box;\n#define S(a,b,x) smoothstep(a,b,x)\nvec3 M(vec2 a){return texture2D(map,vec2(a.x/1672.,1.-a.y/941.)).rgb;}vec4 T(vec2 a){vec2 v=(a-box.xy)/box.zw;return texture2D(tex,vec2(v.x,1.-v.y)' + (MOB ? ',-.6' : '') + ');}\nvec2 head(vec2 a){float r=.0016*sin(p+.4);vec2 c=a-vec2(1120.,480.);return vec2(.9*sin(p+1.)-c.y*r,-1.7*breath+.5*sin(2.*p)+c.x*r);}\n';
     const layer = (tex, b, z, fs, blend) => { const g = new THREE.PlaneGeometry(b[2], b[3]).translate(b[0] + b[2] / 2, -b[1] - b[3] / 2, 0), m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: { ...U, tex: { value: tex }, box: { value: new THREE.Vector4(...b) } }, vertexShader: VS, fragmentShader: G + fs, transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: blend ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor })); m.renderOrder = z; m.userData.k = z === 0 ? 2 : z === 4 ? 4 : 1; m.frustumCulled = false; const o = new THREE.Group(); o.add(m); S.add(o); return o; };
     // 배경: 전광판, 조명탑, 하늘, 관중석 반짝임
     this.bg = layer(bg, [0, 0, 1672, 941], 0, `float h(vec2 a){return fract(sin(dot(a,vec2(12.98,78.23)))*43758.5);}
@@ -57,5 +57,5 @@ const Lobby = {
     this.fit(); const sc = this.s * renderer.getPixelRatio(); this.dust.children[0].material.uniforms.sc.value = this.fleck.children[0].material.uniforms.sc.value = sc;
   },
   /* 휴대폰은 한 프레임 걸러 그림 (느린 움직임이라 티가 나지 않음) */
-  render(dt) { if (MOB) { if (this.odd = !this.odd) { this.hd = dt; return; } dt += this.hd || 0; } this.update(dt); MOB ? Fast.draw(this.scene, this.cam, dt, .45) : renderer.render(this.scene, this.cam); }
+  render(dt) { if (MOB) { if (this.odd = !this.odd) { this.hd = dt; return; } dt += this.hd || 0; } this.update(dt); MOB ? Fast.draw(this.scene, this.cam, dt, .6) : renderer.render(this.scene, this.cam); }
 };

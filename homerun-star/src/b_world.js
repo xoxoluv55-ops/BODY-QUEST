@@ -119,12 +119,12 @@ const waves = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THR
 function shock(p, col, size, dur) { const m = waves.reduce((a, b) => a.userData.t / a.userData.d > b.userData.t / b.userData.d ? a : b); m.position.copy(p); m.material.color.set(col); m.userData = { t: 0, d: dur, s: size }; m.visible = true; }
 function updWaves(dt) { for (const m of waves) { if (!m.visible) continue; const u = m.userData; u.t += dt; const k = u.t / u.d; if (k >= 1) { m.visible = false; continue; } m.scale.setScalar(.1 + u.s * (1 - (1 - k) ** 3)); m.material.opacity = (1 - k) * .9; m.quaternion.copy(cam.quaternion); } }
 /* 그래픽 품질 */
-const Q = { low: false, r: 1.5,
+const Q = { low: false, r: 2,
   ratio() { const d = devicePixelRatio || 1; return this.low ? Math.min(1, d) : MOB && Store.set.q !== 'high' ? Math.min(d, this.r) : Math.min(d, 2); },
-  /* 휴대폰 자동 조절: 경기 화면에서 45프레임 평균을 보고 해상도를 한 단계씩 낮춤 */
-  n: 0, sum: 0, skip: 30, tune(raw) {
-    if (raw > .7) { this.skip = 30; this.n = this.sum = 0; return; } if (this.skip > 0) { this.skip--; return; } this.sum += raw; if (++this.n < 45) return; const a = this.sum / this.n; this.n = this.sum = 0;
-    if (a > 1 / 50 && this.r > 1 || a > 1 / 27 && this.r > .8) { this.r = this.r > 1 ? this.r - .25 : .8; this.set(); } },
+  /* 휴대폰 자동 조절: 선명한 화질로 시작하고, 경기 화면 45프레임의 가운데 값이 확실히 느릴 때만 한 단계씩 낮춤 */
+  a: [], skip: 30, tune(raw) {
+    if (raw > .7) { this.skip = 30; this.a.length = 0; return; } if (this.skip > 0) { this.skip--; return; } if (this.a.push(raw) < 45) return; const m = this.a.sort((x, y) => x - y)[22]; this.a.length = 0;
+    if (m > 1 / 40 && this.r > 1.25 || m > 1 / 24 && this.r > 1) { this.r -= .25; this.set(); } },
   set() { this.skip = 8; renderer.setPixelRatio(this.ratio()); resize(); },
   apply(low) { this.low = low; renderer.setPixelRatio(this.ratio()); renderer.shadowMap.enabled = !low; sun.castShadow = !low; crowdMeshes.forEach(m => m.count = low ? 1500 : 4400); scene.traverse(o => { if (o.material && !Array.isArray(o.material)) o.material.needsUpdate = true; }); resize(); } };
 /* 휴대폰용 그리기: 흐릿한 배경과 빛 효과는 작은 화면에 먼저 그려 늘려 붙이고, 선수·공·글자는 선명하게 그림. 안 보이는 층은 건너뜀 */

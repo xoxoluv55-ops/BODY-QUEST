@@ -127,7 +127,7 @@ const play = () => { if (!Store.me) return UI.profile(); if (Store.set.mode === 
 document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { Snd.init(); Snd.click(); Store.set.mode = b.dataset.m; Store.save(); UI.chips(); }); document.querySelectorAll('#shopTab button').forEach(b => b.onclick = () => { Snd.click(); UI.shop(b.dataset.t); });
 document.querySelectorAll('[data-ic]').forEach(e => e.innerHTML = IC[e.dataset.ic]);
 let last = performance.now(), slowN = 0, frameN = 0, autoDone = false;
-function applyQ() { document.body.classList.toggle('calm', !!Store.set.calm); const s = Store.set.q; autoDone = s !== 'auto'; slowN = frameN = 0; Q.r = 1.5; Q.apply(s === 'low' || (s === 'auto' && (navigator.hardwareConcurrency || 8) <= 2)); if (MOB && Q.low) autoDone = true; }
+function applyQ() { document.body.classList.toggle('calm', !!Store.set.calm); const s = Store.set.q; autoDone = s !== 'auto'; slowN = frameN = 0; Q.r = 2; Q.apply(s === 'low' || (s === 'auto' && (navigator.hardwareConcurrency || 8) <= 2)); if (MOB && Q.low) autoDone = true; }
 function frame(now) {
   const raw = (now - last) / 1000, dt = clamp(raw, 0, .05); last = now;
   if (MOB) { if (!autoDone && !document.hidden && UI.cur === 'hud' && !G.paused && G.phase !== 'quiz') Q.tune(raw); else Q.skip = 30; }
