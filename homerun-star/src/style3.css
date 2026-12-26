@@ -46,3 +46,5 @@ body[data-lg="1"] #sb,body[data-lg="2"] #sb,body[data-lg="3"] #sb{background:lin
 @media(prefers-reduced-motion:reduce){#vs *,#cer *,.flag{animation:none!important}#vs.hit .vx{opacity:1}}.calm #vs *,.calm #cer *,.calm .flag{animation:none!important}.calm #vs.hit .vx{opacity:1}
 .pcard .pu{display:none}@media(max-aspect-ratio:1/1){.pcard{min-height:124px;padding-right:38%}.pcard .pu{display:block;position:absolute;right:8px;top:6px;bottom:0;width:34%;-webkit-mask:linear-gradient(#000 70%,transparent);mask:linear-gradient(#000 70%,transparent)}.pcard .patch{position:absolute;right:10px;bottom:8px}}
 .pcard span{word-break:keep-all}
+/* 휴대폰: 계속 다시 칠해야 하는 그림자·섞기 효과를 멈춤 */
+body.mob :is(#bHit,.logo i,.gl,.sw,.sw2,.halo,#oG svg,#gz i,.path .now){animation:none!important}body.mob :is(.logo i,.sw,.sw2){display:none}body.mob #dImg{animation:none}
