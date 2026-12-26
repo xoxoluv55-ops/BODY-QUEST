@@ -1,6 +1,8 @@
 /* ───────── 5. 렌더러와 야구장 ───────── */
 const canvas = $('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+/* 휴대폰·태블릿 여부. 화면을 칠하는 비용을 줄이는 데만 씀 */
+const MOB = matchMedia('(pointer: coarse)').matches; document.body.classList.toggle('mob', MOB);
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOB, alpha: true, powerPreference: 'high-performance' });
 renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; renderer.setClearColor(0, 0);
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(46, 1, .1, 1600);
 scene.fog = new THREE.Fog(0x4a4672, 130, 620);
@@ -117,6 +119,32 @@ const waves = Array.from({ length: 4 }, () => { const m = new THREE.Mesh(new THR
 function shock(p, col, size, dur) { const m = waves.reduce((a, b) => a.userData.t / a.userData.d > b.userData.t / b.userData.d ? a : b); m.position.copy(p); m.material.color.set(col); m.userData = { t: 0, d: dur, s: size }; m.visible = true; }
 function updWaves(dt) { for (const m of waves) { if (!m.visible) continue; const u = m.userData; u.t += dt; const k = u.t / u.d; if (k >= 1) { m.visible = false; continue; } m.scale.setScalar(.1 + u.s * (1 - (1 - k) ** 3)); m.material.opacity = (1 - k) * .9; m.quaternion.copy(cam.quaternion); } }
 /* 그래픽 품질 */
-const Q = { low: false, apply(low) { this.low = low; renderer.setPixelRatio(low ? 1 : Math.min(devicePixelRatio || 1, 2)); renderer.shadowMap.enabled = !low; sun.castShadow = !low; crowdMeshes.forEach(m => m.count = low ? 1500 : 4400); scene.traverse(o => { if (o.material && !Array.isArray(o.material)) o.material.needsUpdate = true; }); resize(); } };
+const Q = { low: false, r: 1.5,
+  ratio() { const d = devicePixelRatio || 1; return this.low ? Math.min(1, d) : MOB && Store.set.q !== 'high' ? Math.min(d, this.r) : Math.min(d, 2); },
+  /* 휴대폰 자동 조절: 경기 화면에서 45프레임 평균을 보고 해상도를 한 단계씩 낮춤 */
+  n: 0, sum: 0, skip: 30, tune(raw) {
+    if (raw > .7) { this.skip = 30; this.n = this.sum = 0; return; } if (this.skip > 0) { this.skip--; return; } this.sum += raw; if (++this.n < 45) return; const a = this.sum / this.n; this.n = this.sum = 0;
+    if (a > 1 / 50 && this.r > 1 || a > 1 / 27 && this.r > .8) { this.r = this.r > 1 ? this.r - .25 : .8; this.set(); } },
+  set() { this.skip = 8; renderer.setPixelRatio(this.ratio()); resize(); },
+  apply(low) { this.low = low; renderer.setPixelRatio(this.ratio()); renderer.shadowMap.enabled = !low; sun.castShadow = !low; crowdMeshes.forEach(m => m.count = low ? 1500 : 4400); scene.traverse(o => { if (o.material && !Array.isArray(o.material)) o.material.needsUpdate = true; }); resize(); } };
+/* 휴대폰용 그리기: 흐릿한 배경과 빛 효과는 작은 화면에 먼저 그려 늘려 붙이고, 선수·공·글자는 선명하게 그림. 안 보이는 층은 건너뜀 */
+const Fast = {
+  init() {
+    const rt = () => new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false, generateMipmaps: false }); this.a = rt(); this.b = rt(); this.cam = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
+    const q = add => { const s = new THREE.Scene(), u = { x: { value: null }, o: { value: 1 } }, m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({ uniforms: u, vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: 'varying vec2 v;uniform sampler2D x;uniform float o;void main(){gl_FragColor=vec4(texture2D(x,v).rgb*o,o);}', depthTest: false, depthWrite: false, transparent: add > 0, blending: add ? THREE.CustomBlending : THREE.NoBlending, blendSrc: THREE.OneFactor, blendDst: add === 1 ? THREE.OneFactor : THREE.OneMinusSrcAlphaFactor })); m.frustumCulled = false; s.add(m); return { s, u }; };
+    this.qa = q(0); this.qb = q(1); this.qf = q(2); this.fade = 0; this.v = new THREE.Vector2();
+  },
+  /* 지금 화면을 그래픽 메모리 안에서 복사해 두었다가 겹쳐서 사라지게 함 (장면 전환) */
+  grab(d) { renderer.getDrawingBufferSize(this.v); if (!this.f || this.f.image.width !== this.v.x || this.f.image.height !== this.v.y) { this.f?.dispose(); this.f = new THREE.FramebufferTexture(this.v.x, this.v.y); } renderer.copyFramebufferToTexture(this.f); this.fade = this.fd = d; },
+  size(t, k) { const w = Math.max(2, Math.round(this.v.x * k)), h = Math.max(2, Math.round(this.v.y * k)); if (t.width !== w || t.height !== h) t.setSize(w, h); },
+  draw(sc, cam, dt = 0, q = .6) {
+    if (!this.a) this.init(); const L = sc.userData.L || (sc.userData.L = (() => { const o = []; sc.traverse(m => { if (m.isMesh || m.isPoints) o.push(m); }); return o; })()); let A = 0, B = 0;
+    for (const m of L) { const d = m.userData, u = m.material.uniforms, off = u.op && u.op.value <= .003 || d.add && u.pw && u.pw.value <= .003; let vis = !off; for (let p = m; vis && p; p = p.parent) vis = p.visible; m.layers.mask = off ? 0 : d.k || 1; if (vis) { if (d.k === 2) A++; if (d.k === 4) B++; } }
+    renderer.getDrawingBufferSize(this.v); renderer.autoClear = false; const go = (mask, t) => { cam.layers.mask = mask; renderer.setRenderTarget(t); renderer.clear(); renderer.render(sc, cam); };
+    if (A) { this.size(this.a, q); go(2, this.a); } if (B) { this.size(this.b, .4); go(4, this.b); } renderer.setRenderTarget(null); renderer.clear(); if (A) { this.qa.u.x.value = this.a.texture; renderer.render(this.qa.s, this.cam); }
+    cam.layers.mask = 1; renderer.render(sc, cam); if (B) { this.qb.u.x.value = this.b.texture; renderer.render(this.qb.s, this.cam); }
+    if (this.fade > 0) { this.fade -= dt; this.qf.u.x.value = this.f; const k = clamp(this.fade / this.fd, 0, 1); this.qf.u.o.value = k * k; renderer.render(this.qf.s, this.cam); } renderer.autoClear = true;
+  }
+};
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.fov = w < h ? 64 : 46; cam.updateProjectionMatrix(); FX.mat.uniforms.h.value = h * renderer.getPixelRatio() * .9; }
 FX.init(); Trail.init(); addEventListener('resize', () => { resize(); if (typeof UI !== 'undefined') UI.layout(); });
