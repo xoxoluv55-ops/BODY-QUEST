@@ -1,0 +1,2218 @@
+{
+ "version": 2,
+ "source": "HOME RUN STAR 문제은행 2차 (AI 작성)",
+ "statusLabels": {
+  "source_checked": "AI가 공개 자료와 대조함 · 교수 미검수",
+  "unverified": "미검증 · 자료 대조 전"
+ },
+ "topics": {
+  "bone": "뼈 이름",
+  "joint": "관절 구조",
+  "term": "해부학 용어",
+  "leg": "다리와 엉덩관절 근육",
+  "role": "근육의 역할과 수축",
+  "exam": "임상평가",
+  "shoulder": "어깨 복합체",
+  "elbow": "팔꿈치와 손목",
+  "trunk": "몸통 회전",
+  "plane": "운동면과 운동축",
+  "chain": "운동사슬",
+  "arthro": "관절운동학",
+  "torque": "토크와 모멘트팔",
+  "neuro": "신경전달과 반사",
+  "sports": "스포츠 손상과 재활",
+  "clinic": "질환별 물리치료와 임상추론"
+ },
+ "questions": {
+  "hrs_shoulder1": {
+   "t": "shoulder",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "기능해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "돌림근띠(회전근개)를 이루는 네 근육이 아닌 것은?",
+   "a": "큰원근(대원근)",
+   "o": [
+    "큰원근(대원근)",
+    "가시위근(극상근)",
+    "가시아래근(극하근)",
+    "어깨밑근(견갑하근)"
+   ],
+   "exp": "돌림근띠는 가시위근·가시아래근·작은원근·어깨밑근이다. 머리글자를 따 SITS라고 외운다. 큰원근은 포함되지 않는다.",
+   "src": "StatPearls · Anatomy, Rotator Cuff",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder2": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "어깨밑근(견갑하근, subscapularis)이 닿는 곳(정지)은?",
+   "a": "위팔뼈의 작은결절",
+   "o": [
+    "위팔뼈의 작은결절",
+    "위팔뼈의 큰결절",
+    "어깨뼈의 부리돌기",
+    "위팔뼈의 세모근거친면"
+   ],
+   "exp": "어깨밑근은 어깨밑오목에서 일어나 위팔뼈의 작은결절에 닿는다. 나머지 세 돌림근띠 근육은 큰결절에 닿는다.",
+   "src": "StatPearls · Anatomy, Rotator Cuff",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder3": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "어깨밑근(견갑하근)의 주된 작용은?",
+   "a": "어깨관절 안쪽돌림(내회전)",
+   "o": [
+    "어깨관절 안쪽돌림(내회전)",
+    "어깨관절 가쪽돌림(외회전)",
+    "어깨관절 폄(신전)",
+    "팔꿈치 굽힘(굴곡)"
+   ],
+   "exp": "어깨밑근은 돌림근띠 가운데 안쪽돌림을 맡는 근육이다. 투구의 가속 동작에서도 어깨 안쪽돌림이 크게 일어난다.",
+   "src": "StatPearls · Anatomy, Rotator Cuff",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder4": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "가시위근(극상근)과 가시아래근(극하근)을 함께 지배하는 신경은?",
+   "a": "어깨위신경(견갑상신경)",
+   "o": [
+    "어깨위신경(견갑상신경)",
+    "겨드랑신경(액와신경)",
+    "긴가슴신경(장흉신경)",
+    "근육피부신경(근피신경)"
+   ],
+   "exp": "두 근육 모두 어깨위신경(C5, C6)의 지배를 받는다. 작은원근은 겨드랑신경의 지배를 받는다.",
+   "src": "StatPearls · Shoulder Muscles",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536933/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder5": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "어깨세모근(삼각근)을 지배하는 신경은?",
+   "a": "겨드랑신경(액와신경)",
+   "o": [
+    "겨드랑신경(액와신경)",
+    "노신경(요골신경)",
+    "어깨위신경(견갑상신경)",
+    "가슴등신경(흉배신경)"
+   ],
+   "exp": "어깨세모근은 겨드랑신경(C5, C6)의 지배를 받으며 위팔뼈의 세모근거친면에 닿는다.",
+   "src": "StatPearls · Shoulder Muscles",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536933/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder6": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "작은원근(소원근)의 어깨관절 작용은?",
+   "a": "가쪽돌림(외회전)",
+   "o": [
+    "가쪽돌림(외회전)",
+    "안쪽돌림(내회전)",
+    "벌림(외전)",
+    "굽힘(굴곡)"
+   ],
+   "exp": "작은원근과 가시아래근은 어깨의 가쪽돌림을 만든다. 공을 던진 뒤 팔이 감속할 때 중요한 근육들이다.",
+   "src": "StatPearls · Anatomy, Rotator Cuff",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK441844/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder7": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "앞톱니근(전거근, serratus anterior)을 지배하는 신경은?",
+   "a": "긴가슴신경(장흉신경)",
+   "o": [
+    "긴가슴신경(장흉신경)",
+    "어깨위신경(견갑상신경)",
+    "등쪽어깨신경(견갑배신경)",
+    "더부신경(부신경)"
+   ],
+   "exp": "긴가슴신경(대개 C5~C7)이 앞톱니근을 지배한다. 손상되면 날개어깨뼈(익상견갑)가 나타날 수 있다.",
+   "src": "StatPearls · Long Thoracic Nerve",
+   "url": "https://www.statpearls.com/point-of-care/24414",
+   "status": "source_checked"
+  },
+  "hrs_shoulder8": {
+   "t": "shoulder",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "앞톱니근(전거근)이 주로 만드는 어깨뼈의 움직임은?",
+   "a": "내밈(전인, protraction)",
+   "o": [
+    "내밈(전인, protraction)",
+    "들임(후인, retraction)",
+    "아래쪽돌림(하방회전)",
+    "올림(거상)"
+   ],
+   "exp": "앞톱니근은 어깨뼈를 가슴우리를 따라 앞으로 당긴다. 주먹을 뻗을 때 쓰여 \"권투선수 근육\"이라고도 부른다.",
+   "src": "StatPearls · Serratus Anterior",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK531457/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder9": {
+   "t": "shoulder",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 3,
+   "type": "mcq",
+   "q": "팔을 들 때 어깨뼈의 위쪽돌림을 만드는 짝힘(force couple)의 조합은?",
+   "a": "위·아래등세모근과 앞톱니근",
+   "o": [
+    "위·아래등세모근과 앞톱니근",
+    "마름근과 어깨올림근",
+    "작은가슴근과 넓은등근",
+    "위등세모근과 마름근"
+   ],
+   "exp": "위등세모근·아래등세모근·앞톱니근이 짝힘을 이루어 어깨뼈를 위쪽으로 돌린다. 마름근은 아래쪽돌림에 관여한다.",
+   "src": "Elder & Powers 2025, IJSPT 20(2):275-282",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788122/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder10": {
+   "t": "shoulder",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 3,
+   "type": "mcq",
+   "q": "어깨위팔리듬(견갑상완리듬)에서, 팔을 30° 넘게 들 때 위팔뼈와 어깨뼈 움직임의 대표적인 비율은?",
+   "a": "약 2 : 1",
+   "o": [
+    "약 2 : 1",
+    "약 1 : 2",
+    "약 1 : 1",
+    "약 5 : 1"
+   ],
+   "exp": "위팔뼈가 약 2° 움직일 때 어깨뼈가 약 1° 위쪽으로 돈다고 설명한다. 실제 비율은 사람과 동작 구간에 따라 달라진다.",
+   "src": "Elder & Powers 2025, IJSPT 20(2):275-282",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11788122/",
+   "status": "source_checked"
+  },
+  "hrs_shoulder11": {
+   "t": "shoulder",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "ox",
+   "q": "O / X : 어깨세모근(삼각근)은 위팔뼈의 세모근거친면에 닿는다.",
+   "a": "O",
+   "o": [
+    "O",
+    "X"
+   ],
+   "exp": "어깨세모근은 빗장뼈 가쪽, 봉우리, 어깨뼈가시에서 일어나 위팔뼈의 세모근거친면에 닿는다.",
+   "src": "StatPearls · Shoulder Muscles",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK536933/",
+   "status": "source_checked"
+  },
+  "hrs_elbow1": {
+   "t": "elbow",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "기능해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "팔꿈치를 펴는 주된 근육은?",
+   "a": "위팔세갈래근(상완삼두근)",
+   "o": [
+    "위팔세갈래근(상완삼두근)",
+    "위팔근(상완근)",
+    "위팔두갈래근(상완이두근)",
+    "위팔노근(상완요골근)"
+   ],
+   "exp": "위팔세갈래근은 팔꿈치를 편다. 나머지 셋은 팔꿈치를 굽히는 근육이다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_elbow2": {
+   "t": "elbow",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "위팔두갈래근(상완이두근)을 지배하는 신경은?",
+   "a": "근육피부신경(근피신경)",
+   "o": [
+    "근육피부신경(근피신경)",
+    "정중신경",
+    "자신경(척골신경)",
+    "노신경(요골신경)"
+   ],
+   "exp": "위팔두갈래근과 위팔근은 주로 근육피부신경의 지배를 받는다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_elbow3": {
+   "t": "elbow",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "팔꿈치를 굽히지만 노신경(요골신경)의 지배를 받는 근육은?",
+   "a": "위팔노근(상완요골근)",
+   "o": [
+    "위팔노근(상완요골근)",
+    "위팔두갈래근(상완이두근)",
+    "원엎침근(원회내근)",
+    "위팔세갈래근(상완삼두근)"
+   ],
+   "exp": "위팔노근은 폄근 칸과 같은 노신경의 지배를 받지만 작용은 팔꿈치 굽힘이다. 자주 헷갈리는 근육이다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_elbow4": {
+   "t": "elbow",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "위팔두갈래근(상완이두근)의 아래팔 작용으로 알맞은 것은?",
+   "a": "굽힘과 뒤침(회외)",
+   "o": [
+    "굽힘과 뒤침(회외)",
+    "굽힘과 엎침(회내)",
+    "폄과 뒤침(회외)",
+    "폄과 엎침(회내)"
+   ],
+   "exp": "위팔두갈래근은 팔꿈치를 굽히고 아래팔을 뒤친다. 위팔근은 뒤침 없이 굽힘만 담당한다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_elbow5": {
+   "t": "elbow",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "원엎침근(원회내근, pronator teres)을 지배하는 신경은?",
+   "a": "정중신경",
+   "o": [
+    "정중신경",
+    "자신경(척골신경)",
+    "노신경(요골신경)",
+    "근육피부신경(근피신경)"
+   ],
+   "exp": "원엎침근은 정중신경의 지배를 받으며, 아래팔 엎침과 약한 팔꿈치 굽힘을 돕는다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_elbow6": {
+   "t": "elbow",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 4,
+   "type": "mcq",
+   "q": "머리 위로 공을 던질 때 팔꿈치의 밖굽이(외반) 스트레스를 주로 버티는 구조는?",
+   "a": "안쪽곁인대의 앞다발",
+   "o": [
+    "안쪽곁인대의 앞다발",
+    "가쪽곁인대의 앞다발",
+    "노뼈머리띠인대",
+    "안쪽곁인대의 가로다발"
+   ],
+   "exp": "안쪽(자쪽)곁인대의 앞다발은 밖굽이 스트레스에 저항하는 가장 중요한 구조다.",
+   "src": "PMC6033709 · Medial UCL 종설",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6033709",
+   "status": "source_checked"
+  },
+  "hrs_elbow7": {
+   "t": "elbow",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "기능해부학",
+   "base": 4,
+   "type": "mcq",
+   "q": "투수의 팔꿈치 안쪽에 밖굽이(외반) 스트레스가 크게 걸리는 대표적인 투구 시기는?",
+   "a": "늦은 코킹기~가속기",
+   "o": [
+    "늦은 코킹기~가속기",
+    "와인드업기",
+    "이른 코킹기",
+    "팔로스루 이후 정지기"
+   ],
+   "exp": "늦은 코킹기에 어깨가 최대로 가쪽돌림되고, 이어지는 가속기까지 팔꿈치 안쪽에 큰 밖굽이 스트레스가 걸린다.",
+   "src": "PMC4896887 · Valgus extension overload 종설",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4896887",
+   "status": "source_checked"
+  },
+  "hrs_elbow8": {
+   "t": "elbow",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 4,
+   "type": "mcq",
+   "q": "가쪽위관절융기염(테니스엘보)에서 가장 흔히 관련되는 힘줄은?",
+   "a": "짧은노쪽손목폄근(ECRB)",
+   "o": [
+    "짧은노쪽손목폄근(ECRB)",
+    "노쪽손목굽힘근(FCR)",
+    "원엎침근(PT)",
+    "자쪽손목굽힘근(FCU)"
+   ],
+   "exp": "가쪽위관절융기염은 짧은노쪽손목폄근이 이는곳의 공통폄근힘줄에 편심성 과부하가 반복될 때 생긴다.",
+   "src": "StatPearls · Lateral Epicondylitis",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK431092/",
+   "status": "source_checked"
+  },
+  "hrs_trunk1": {
+   "t": "trunk",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "오른쪽 배바깥빗근(외복사근)이 혼자 수축하면 몸통은 어느 쪽으로 도는가?",
+   "a": "왼쪽으로 돈다",
+   "o": [
+    "왼쪽으로 돈다",
+    "오른쪽으로 돈다",
+    "돌지 않고 폄만 일어난다",
+    "돌지 않고 왼쪽으로만 기운다"
+   ],
+   "exp": "배바깥빗근은 한쪽만 수축하면 몸통을 반대쪽으로 돌리고, 같은 쪽으로 기울인다.",
+   "src": "Kenhub · External Abdominal Oblique",
+   "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+   "status": "source_checked"
+  },
+  "hrs_trunk2": {
+   "t": "trunk",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "ox",
+   "q": "O / X : 배바깥빗근(외복사근)이 양쪽에서 함께 수축하면 몸통이 굽혀진다.",
+   "a": "O",
+   "o": [
+    "O",
+    "X"
+   ],
+   "exp": "양쪽이 함께 수축하면 몸통 굽힘이 일어나고 배안 압력이 올라간다.",
+   "src": "Kenhub · External Abdominal Oblique",
+   "url": "https://www.kenhub.com/en/library/anatomy/external-abdominal-oblique-muscle",
+   "status": "source_checked"
+  },
+  "hrs_trunk3": {
+   "t": "trunk",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "배속빗근(내복사근)이 한쪽만 수축할 때 몸통 돌림의 방향은?",
+   "a": "수축한 근육과 같은 쪽",
+   "o": [
+    "수축한 근육과 같은 쪽",
+    "수축한 근육의 반대쪽",
+    "항상 왼쪽",
+    "돌림은 일어나지 않음"
+   ],
+   "exp": "배속빗근은 같은 쪽으로, 배바깥빗근은 반대쪽으로 돌린다. 그래서 스윙 때는 한쪽 배속빗근과 반대쪽 배바깥빗근이 함께 일한다.",
+   "src": "자료 대조 전",
+   "url": "",
+   "status": "unverified"
+  },
+  "hrs_chain1": {
+   "t": "chain",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "야구 타격에서 각속도가 정점에 이르는 일반적인 순서는?",
+   "a": "골반 → 몸통 → 배트",
+   "o": [
+    "골반 → 몸통 → 배트",
+    "배트 → 몸통 → 골반",
+    "몸통 → 골반 → 배트",
+    "몸통 → 배트 → 골반"
+   ],
+   "exp": "타격 동작을 측정한 연구에서 골반, 몸통, 배트 순서로 각속도가 정점에 이르고 뒤로 갈수록 값이 커졌다. 참가자가 3명인 작은 연구다.",
+   "src": "Konstanz ISBS 논문 · Baseball hitting 각속도 순서",
+   "url": "https://ojs.ub.uni-konstanz.de/cpa/article/view/6368/5737",
+   "status": "source_checked"
+  },
+  "hrs_chain2": {
+   "t": "chain",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "운동사슬(kinetic chain)에서 에너지가 전달되는 방향으로 알맞은 것은?",
+   "a": "몸쪽 분절에서 먼쪽 분절로",
+   "o": [
+    "몸쪽 분절에서 먼쪽 분절로",
+    "먼쪽 분절에서 몸쪽 분절로",
+    "양쪽 끝에서 가운데로",
+    "분절 사이에는 전달되지 않음"
+   ],
+   "exp": "던지기나 치기 동작에서는 다리와 몸통(몸쪽)에서 만든 에너지가 팔과 손(먼쪽)으로 전달된다.",
+   "src": "PMC9727238 · Kinetic chain in pitching",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9727238/",
+   "status": "source_checked"
+  },
+  "hrs_chain3": {
+   "t": "chain",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "운동학",
+   "base": 4,
+   "type": "mcq",
+   "q": "투구에서 골반과 위쪽 몸통의 돌림이 부적절한 선수에게 우선 점검할 요소로 알맞은 것은?",
+   "a": "중심부 근력과 유연성",
+   "o": [
+    "중심부 근력과 유연성",
+    "손가락 끝 감각",
+    "발가락 굽힘 근력",
+    "목 옆굽힘 범위"
+   ],
+   "exp": "투구 역학을 정리한 종설은 골반·위쪽 몸통 돌림의 문제를 중심부 근력과 유연성이 부족하다는 신호로 설명한다. 실제 선수는 개별 평가가 필요하다.",
+   "src": "PMC9950989 · Pitching 임상 종설",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9950989",
+   "status": "source_checked"
+  },
+  "hrs_plane1": {
+   "t": "plane",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "팔꿈치 굽힘과 폄은 어떤 운동축을 중심으로 일어나는가?",
+   "a": "이마축(관상축, 좌우축)",
+   "o": [
+    "이마축(관상축, 좌우축)",
+    "시상축(앞뒤축)",
+    "수직축(세로축)",
+    "빗축(사선축)"
+   ],
+   "exp": "팔꿈치 굽힘과 폄은 좌우로 지나는 이마축을 중심으로, 시상면에서 일어난다.",
+   "src": "Washington Univ. Nerve Surgery · Arm and Elbow",
+   "url": "https://nervesurgery.wustl.edu/evaluation-and-management/by-region/ev-arm-and-elbow-joint",
+   "status": "source_checked"
+  },
+  "hrs_plane2": {
+   "t": "plane",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "해부학적 자세에서 몸통 돌림이 일어나는 운동면과 운동축은?",
+   "a": "가로면 · 수직축",
+   "o": [
+    "가로면 · 수직축",
+    "시상면 · 이마축",
+    "이마면 · 시상축",
+    "가로면 · 시상축"
+   ],
+   "exp": "몸통 돌림은 가로면(수평면)에서 수직축을 중심으로 일어난다. 스윙에서는 몸이 기울어 실제 회전축도 함께 기운다.",
+   "src": "자료 대조 전",
+   "url": "",
+   "status": "unverified"
+  },
+  "hrs_arthro1": {
+   "t": "arthro",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "고정된 오목면 위에서 볼록면이 움직일 때, 구르기와 미끄러짐의 방향은?",
+   "a": "서로 반대 방향",
+   "o": [
+    "서로 반대 방향",
+    "서로 같은 방향",
+    "구르기만 일어남",
+    "미끄러짐만 일어남"
+   ],
+   "exp": "볼록-오목 규칙에 따르면 볼록면이 움직일 때 구르기와 미끄러짐은 반대 방향이다. 실제 관절에서는 예외가 있어 단순화한 규칙으로 이해한다.",
+   "src": "Univ. of Oklahoma HSC · Arthrokinematics",
+   "url": "https://ouhsc.edu/bserdac/dthompso/web/namics/arthkin.htm",
+   "status": "source_checked"
+  },
+  "hrs_arthro2": {
+   "t": "arthro",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "볼록-오목 규칙을 적용할 때, 어깨관절 벌림에서 위팔뼈머리의 움직임은?",
+   "a": "위로 구르고 아래로 미끄러진다",
+   "o": [
+    "위로 구르고 아래로 미끄러진다",
+    "위로 구르고 위로 미끄러진다",
+    "아래로 구르고 위로 미끄러진다",
+    "아래로 구르고 아래로 미끄러진다"
+   ],
+   "exp": "볼록한 위팔뼈머리가 오목한 관절오목 위에서 움직이므로, 구르는 방향(위)과 반대인 아래로 미끄러진다.",
+   "src": "Univ. of Oklahoma HSC · Arthrokinematics",
+   "url": "https://ouhsc.edu/bserdac/dthompso/web/namics/arthkin.htm",
+   "status": "source_checked"
+  },
+  "hrs_torque1": {
+   "t": "torque",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "운동학",
+   "base": 4,
+   "type": "mcq",
+   "q": "모멘트팔(moment arm)의 정의로 알맞은 것은?",
+   "a": "회전축에서 힘의 작용선까지의 수직거리",
+   "o": [
+    "회전축에서 힘의 작용선까지의 수직거리",
+    "근육의 이는곳에서 닿는곳까지의 길이",
+    "회전축에서 뼈 끝까지의 길이",
+    "힘의 크기를 시간으로 나눈 값"
+   ],
+   "exp": "모멘트팔은 회전축에서 힘의 작용선까지 그은 가장 짧은 거리, 즉 수직거리다. 토크 = 힘 × 모멘트팔이다.",
+   "src": "Body Physics (Open Oregon) · Torque",
+   "url": "https://openoregon.pressbooks.pub/bodyphysics/?p=449",
+   "status": "source_checked"
+  },
+  "hrs_torque2": {
+   "t": "torque",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 4,
+   "type": "mcq",
+   "q": "같은 힘으로 더 큰 토크를 만들려면?",
+   "a": "모멘트팔을 길게 한다",
+   "o": [
+    "모멘트팔을 길게 한다",
+    "모멘트팔을 짧게 한다",
+    "힘을 회전축에 정확히 통과시킨다",
+    "힘의 방향을 회전축과 나란히 한다"
+   ],
+   "exp": "토크는 힘과 모멘트팔의 곱이다. 힘의 작용선이 회전축을 지나면 모멘트팔이 0이 되어 토크가 생기지 않는다.",
+   "src": "Body Physics (Open Oregon) · Torque",
+   "url": "https://openoregon.pressbooks.pub/bodyphysics/?p=449",
+   "status": "source_checked"
+  },
+  "hrs_torque3": {
+   "t": "torque",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 4,
+   "type": "mcq",
+   "q": "아령을 들고 팔꿈치를 굽힐 때, 위팔두갈래근이 작용하는 아래팔은 몇 종 지레인가?",
+   "a": "3종 지레",
+   "o": [
+    "3종 지레",
+    "1종 지레",
+    "2종 지레",
+    "지레로 볼 수 없다"
+   ],
+   "exp": "힘(위팔두갈래근)이 받침점(팔꿈치)과 무게(아령) 사이에서 작용하므로 3종 지레다.",
+   "src": "Body Physics 2e (Open Oregon) · Levers",
+   "url": "https://openoregon.pressbooks.pub/bodyphysics2ed/?p=173",
+   "status": "source_checked"
+  },
+  "hrs_torque4": {
+   "t": "torque",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "운동학",
+   "base": 4,
+   "type": "mcq",
+   "q": "인체의 많은 근육이 들고 있는 무게보다 훨씬 큰 힘을 내야 하는 이유는?",
+   "a": "근육의 모멘트팔이 짧기 때문에",
+   "o": [
+    "근육의 모멘트팔이 짧기 때문에",
+    "근육의 모멘트팔이 길기 때문에",
+    "뼈의 무게가 없기 때문에",
+    "관절에 마찰이 크기 때문에"
+   ],
+   "exp": "근육은 대개 관절 가까이에 붙어 모멘트팔이 짧다. 무게 쪽 모멘트팔이 훨씬 길어 근육이 더 큰 힘을 내야 균형이 맞는다.",
+   "src": "OpenStax College Physics 2e · 9.6",
+   "url": "https://openstax.org/books/college-physics-2e/pages/9-6-forces-and-torques-in-muscles-and-joints",
+   "status": "source_checked"
+  },
+  "hrs_neuro1": {
+   "t": "neuro",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "mcq",
+   "q": "신경근이음부에서 운동신경 끝이 분비하는 신경전달물질은?",
+   "a": "아세틸콜린",
+   "o": [
+    "아세틸콜린",
+    "도파민",
+    "세로토닌",
+    "글라이신"
+   ],
+   "exp": "운동신경 끝의 소포에서 아세틸콜린이 나와 운동종판의 수용체에 결합하고, 근육 수축으로 이어지는 흥분이 시작된다.",
+   "src": "UEN Anatomy & Physiology · Neuromuscular Junction",
+   "url": "https://uen.pressbooks.pub/anatomyphysiology/chapter/the-neuromuscular-junction/",
+   "status": "source_checked"
+  },
+  "hrs_neuro2": {
+   "t": "neuro",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "mcq",
+   "q": "신경근이음부를 이루는 세 부분이 아닌 것은?",
+   "a": "랑비에결절",
+   "o": [
+    "랑비에결절",
+    "운동신경 끝(시냅스전)",
+    "시냅스 틈새",
+    "운동종판(시냅스후)"
+   ],
+   "exp": "신경근이음부는 시냅스전 신경 끝, 시냅스 틈새, 운동종판으로 이루어진다. 랑비에결절은 말이집신경섬유의 축삭에 있다.",
+   "src": "OpenAnesthesia · Neuromuscular Transmission",
+   "url": "https://www.openanesthesia.org/keywords/anatomy-and-physiology-of-neuromuscular-transmission/",
+   "status": "source_checked"
+  },
+  "hrs_neuro3": {
+   "t": "neuro",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "mcq",
+   "q": "근육의 길이 변화와 늘어나는 속도를 감지하는 수용기는?",
+   "a": "근방추",
+   "o": [
+    "근방추",
+    "골지힘줄기관",
+    "파치니소체",
+    "마이스너소체"
+   ],
+   "exp": "근방추는 근육힘살 안에 있는 고유감각 수용기로, 근육이 늘어난 정도와 속도를 감지한다.",
+   "src": "StatPearls · Stretch Reflex",
+   "url": "https://www.statpearls.com/point-of-care/36736",
+   "status": "source_checked"
+  },
+  "hrs_neuro4": {
+   "t": "neuro",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "mcq",
+   "q": "폄반사(신장반사)에서 근방추의 신호를 척수로 전하는 주된 들신경섬유는?",
+   "a": "Ia 섬유",
+   "o": [
+    "Ia 섬유",
+    "Ib 섬유",
+    "C 섬유",
+    "Aδ 섬유"
+   ],
+   "exp": "근방추의 Ia 들신경섬유가 척수로 들어가 같은 근육의 알파운동신경세포와 직접 시냅스한다. Ib 섬유는 골지힘줄기관과 연결된다.",
+   "src": "StatPearls · Stretch Reflex",
+   "url": "https://www.statpearls.com/point-of-care/36736",
+   "status": "source_checked"
+  },
+  "hrs_neuro5": {
+   "t": "neuro",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "ox",
+   "q": "O / X : 폄반사(근육신장반사)의 기본 경로는 단일시냅스 반사이다.",
+   "a": "O",
+   "o": [
+    "O",
+    "X"
+   ],
+   "exp": "들신경섬유와 알파운동신경세포가 사이신경세포 없이 바로 연결되는 단일시냅스 반사다. 대항근 억제에는 사이신경세포가 따로 관여한다.",
+   "src": "StatPearls · Myotatic Reflex",
+   "url": "https://www.statpearls.com/point-of-care/850",
+   "status": "source_checked"
+  },
+  "hrs_neuro6": {
+   "t": "neuro",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "신경해부생리학",
+   "base": 4,
+   "type": "mcq",
+   "q": "폄반사 때 대항근의 운동신경세포가 사이신경세포를 통해 억제되는 현상은?",
+   "a": "상호억제(상호신경지배)",
+   "o": [
+    "상호억제(상호신경지배)",
+    "자가생성억제",
+    "공간적 가중",
+    "장기강화"
+   ],
+   "exp": "주동근이 수축할 때 대항근이 억제되어 움직임이 방해받지 않는다. 자가생성억제는 골지힘줄기관과 관련해 같은 근육이 억제되는 현상이다.",
+   "src": "Kandel 교재 32장 (Weizmann 공개 PDF)",
+   "url": "https://www.weizmann.ac.il/brain-sciences/labs/ulanovsky/sites/neurobiology.labs.ulanovsky/files/uploads/chapter_32_sensory-motor_integration_in_the_spinal_cord.pdf",
+   "status": "source_checked"
+  },
+  "hrs_sports1": {
+   "t": "sports",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "근골격계 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "타자가 배트 손잡이 끝(노브)에 손바닥을 반복해 부딪히면 골절되기 쉬운 손목뼈 부위는?",
+   "a": "갈고리뼈의 갈고리",
+   "o": [
+    "갈고리뼈의 갈고리",
+    "손배뼈의 허리",
+    "반달뼈의 앞쪽",
+    "큰마름뼈의 결절"
+   ],
+   "exp": "배트 노브가 새끼두덩 쪽 손바닥을 치면서 갈고리뼈의 갈고리가 부러질 수 있다. 보통 배트 아래쪽을 잡는 손에 생긴다.",
+   "src": "PMC8495527 · Hook of the Hamate in Baseball",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8495527",
+   "status": "source_checked"
+  },
+  "hrs_sports2": {
+   "t": "sports",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "근골격계 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "20세 타자가 만성적인 자쪽(새끼손가락 쪽) 손목 통증과 새끼두덩 압통을 호소한다. 갈고리뼈의 갈고리 골절이 의심될 때 함께 확인할 신경은? (가상 사례)",
+   "a": "자신경(척골신경)",
+   "o": [
+    "자신경(척골신경)",
+    "노신경(요골신경)",
+    "근육피부신경(근피신경)",
+    "겨드랑신경(액와신경)"
+   ],
+   "exp": "갈고리 골절은 가까이 지나는 자신경과 자동맥의 손상을 동반할 수 있다. 확진과 치료 결정은 의료진의 영상검사와 평가가 필요하다.",
+   "src": "StatPearls · Hamate Fracture",
+   "url": "https://www.statpearls.com/point-of-care/22509",
+   "status": "source_checked"
+  },
+  "hrs_sports3": {
+   "t": "sports",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "근골격계 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "팔을 앞으로 들거나 벽을 밀 때 어깨뼈 안쪽 모서리가 튀어나오는 선수에게 먼저 의심할 근육과 신경은? (가상 사례)",
+   "a": "앞톱니근 - 긴가슴신경",
+   "o": [
+    "앞톱니근 - 긴가슴신경",
+    "가시위근 - 어깨위신경",
+    "어깨세모근 - 겨드랑신경",
+    "넓은등근 - 가슴등신경"
+   ],
+   "exp": "날개어깨뼈의 가장 흔한 원인은 긴가슴신경 손상에 따른 앞톱니근 마비다. 등세모근이나 마름근 문제와도 구별해야 한다.",
+   "src": "StatPearls · Long Thoracic Nerve",
+   "url": "https://www.statpearls.com/point-of-care/24414",
+   "status": "source_checked"
+  },
+  "hrs_bone1": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "위팔에 있는 하나의 긴 뼈는?",
+   "a": "위팔뼈(상완골, humerus)",
+   "o": [
+    "위팔뼈(상완골, humerus)",
+    "노뼈(요골, radius)",
+    "자뼈(척골, ulna)",
+    "어깨뼈(견갑골, scapula)"
+   ],
+   "exp": "위팔에는 위팔뼈 하나가 있고, 아래팔에는 노뼈와 자뼈가 짝을 이룬다.",
+   "src": "Structure and Function of the Human Body · Upper Limb",
+   "url": "https://ecampusontario.pressbooks.pub/structureandfunctionofhumanbodymohawkedition/?p=356",
+   "status": "source_checked"
+  },
+  "hrs_bone2": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "해부학적 자세에서 아래팔의 가쪽(엄지 쪽)에 있는 뼈는?",
+   "a": "노뼈(요골, radius)",
+   "o": [
+    "노뼈(요골, radius)",
+    "자뼈(척골, ulna)",
+    "위팔뼈(상완골, humerus)",
+    "갈고리뼈(유구골, hamate)"
+   ],
+   "exp": "아래팔에서 노뼈는 가쪽(엄지 쪽), 자뼈는 안쪽(새끼손가락 쪽)에 있다.",
+   "src": "Structure and Function of the Human Body · Upper Limb",
+   "url": "https://ecampusontario.pressbooks.pub/structureandfunctionofhumanbodymohawkedition/?p=356",
+   "status": "source_checked"
+  },
+  "hrs_bone3": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "한쪽 손목뼈(수근골, carpal bones)는 모두 몇 개인가?",
+   "a": "8개",
+   "o": [
+    "8개",
+    "5개",
+    "7개",
+    "14개"
+   ],
+   "exp": "손목뼈는 8개, 손허리뼈는 5개, 손가락뼈는 14개다.",
+   "src": "LibreTexts · Upper Limb (Lemoore College)",
+   "url": "https://bio.libretexts.org/Courses/Lemoore_College/Human_Anatomy_Laboratory_Manual_(Hartline)/09%3A_Appendicular_Skeleton/9.03%3A_Upper_Limb",
+   "status": "source_checked"
+  },
+  "hrs_bone4": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "한쪽 손의 손허리뼈(중수골, metacarpals)는 몇 개인가?",
+   "a": "5개",
+   "o": [
+    "5개",
+    "4개",
+    "8개",
+    "14개"
+   ],
+   "exp": "손바닥은 손허리뼈 5개로 이루어진다.",
+   "src": "Structure and Function of the Human Body · Upper Limb",
+   "url": "https://ecampusontario.pressbooks.pub/structureandfunctionofhumanbodymohawkedition/?p=356",
+   "status": "source_checked"
+  },
+  "hrs_bone5": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "팔이음뼈(상지대, pectoral girdle)를 이루는 두 뼈는?",
+   "a": "빗장뼈와 어깨뼈",
+   "o": [
+    "빗장뼈와 어깨뼈",
+    "위팔뼈와 어깨뼈",
+    "복장뼈와 빗장뼈",
+    "위팔뼈와 빗장뼈"
+   ],
+   "exp": "팔이음뼈는 빗장뼈(쇄골)와 어깨뼈(견갑골)로 이루어지며 팔을 몸통뼈대에 연결한다.",
+   "src": "OpenStax Anatomy & Physiology · 8장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/8-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_bone6": {
+   "t": "bone",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "빗장뼈(쇄골)의 안쪽 끝과 관절하는 뼈는?",
+   "a": "복장뼈자루(흉골병)",
+   "o": [
+    "복장뼈자루(흉골병)",
+    "어깨뼈봉우리(견봉)",
+    "첫째 등뼈(제1흉추)",
+    "위팔뼈머리(상완골두)"
+   ],
+   "exp": "빗장뼈의 복장끝은 복장뼈자루와 복장빗장관절을 이룬다. 가쪽 끝은 어깨뼈봉우리와 관절한다.",
+   "src": "OpenStax Anatomy & Physiology · 8장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/8-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_bone7": {
+   "t": "bone",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "어깨뼈(견갑골)에서 앞으로 튀어나온 돌기는?",
+   "a": "부리돌기(오훼돌기)",
+   "o": [
+    "부리돌기(오훼돌기)",
+    "봉우리(견봉)",
+    "어깨뼈가시(견갑극)",
+    "팔꿈치머리(주두)"
+   ],
+   "exp": "부리돌기는 빗장뼈 가쪽 끝의 아래를 지나 앞으로 튀어나온다. 팔꿈치머리는 자뼈의 구조다.",
+   "src": "OpenStax Anatomy & Physiology · 8장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/8-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_bone8": {
+   "t": "bone",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "손목관절에서 노뼈와 직접 관절하는 두 손목뼈는?",
+   "a": "손배뼈와 반달뼈",
+   "o": [
+    "손배뼈와 반달뼈",
+    "갈고리뼈와 콩알뼈",
+    "큰마름뼈와 작은마름뼈",
+    "알머리뼈와 갈고리뼈"
+   ],
+   "exp": "손배뼈(주상골)와 반달뼈(월상골)가 노뼈의 먼쪽 끝과 직접 관절한다. 세모뼈는 관절원반과 만난다.",
+   "src": "USQ Pressbooks (OpenStax 기반) · Bones of the Upper Limb",
+   "url": "https://usq.pressbooks.pub/anatomy/chapter/11-2-bones-of-the-upper-limb/",
+   "status": "source_checked"
+  },
+  "hrs_bone9": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "목뼈(경추, cervical vertebrae)는 모두 몇 개인가?",
+   "a": "7개",
+   "o": [
+    "7개",
+    "5개",
+    "8개",
+    "12개"
+   ],
+   "exp": "목뼈는 7개, 등뼈는 12개, 허리뼈는 5개다. 목신경은 8쌍이라 헷갈리기 쉽다.",
+   "src": "StatPearls · Cervical Vertebrae",
+   "url": "https://www.pubmed.gov/30969556/",
+   "status": "source_checked"
+  },
+  "hrs_bone10": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "등뼈(흉추, thoracic vertebrae)는 모두 몇 개인가?",
+   "a": "12개",
+   "o": [
+    "12개",
+    "5개",
+    "7개",
+    "10개"
+   ],
+   "exp": "등뼈는 12개이며 갈비뼈와 관절한다.",
+   "src": "StatPearls · Cervical Vertebrae",
+   "url": "https://www.pubmed.gov/30969556/",
+   "status": "source_checked"
+  },
+  "hrs_bone11": {
+   "t": "bone",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "허리뼈(요추, lumbar vertebrae)는 모두 몇 개인가?",
+   "a": "5개",
+   "o": [
+    "5개",
+    "4개",
+    "7개",
+    "12개"
+   ],
+   "exp": "허리뼈는 보통 L1부터 L5까지 5개다.",
+   "src": "StatPearls · Cervical Vertebrae",
+   "url": "https://www.pubmed.gov/30969556/",
+   "status": "source_checked"
+  },
+  "hrs_bone12": {
+   "t": "bone",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "고리뼈(환추, atlas)는 몇 번째 목뼈인가?",
+   "a": "첫째 목뼈(C1)",
+   "o": [
+    "첫째 목뼈(C1)",
+    "둘째 목뼈(C2)",
+    "셋째 목뼈(C3)",
+    "일곱째 목뼈(C7)"
+   ],
+   "exp": "고리뼈는 C1, 중쇠뼈(축추)는 C2다. 두 뼈와 뒤통수뼈가 머리목이음부를 이룬다.",
+   "src": "StatPearls · Cervical Vertebrae",
+   "url": "https://www.pubmed.gov/30969556/",
+   "status": "source_checked"
+  },
+  "hrs_bone13": {
+   "t": "bone",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "치아돌기(dens)가 있는 척추뼈는?",
+   "a": "중쇠뼈(축추, C2)",
+   "o": [
+    "중쇠뼈(축추, C2)",
+    "고리뼈(환추, C1)",
+    "솟을뼈(융추, C7)",
+    "첫째 허리뼈(L1)"
+   ],
+   "exp": "중쇠뼈의 치아돌기는 고리뼈의 척추뼈구멍 쪽으로 솟아 있으며, 머리를 좌우로 돌릴 때 축이 된다.",
+   "src": "AMBOSS · Vertebral column",
+   "url": "https://www.amboss.com/us/knowledge/Vertebral_column",
+   "status": "source_checked"
+  },
+  "hrs_joint1": {
+   "t": "joint",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "어깨관절(glenohumeral joint)은 어떤 종류의 윤활관절인가?",
+   "a": "절구관절(구와관절)",
+   "o": [
+    "절구관절(구와관절)",
+    "경첩관절(접번관절)",
+    "중쇠관절(차축관절)",
+    "안장관절(안상관절)"
+   ],
+   "exp": "둥근 뼈머리가 오목한 곳에 들어가는 절구관절이다. 몸에서는 어깨관절과 엉덩관절이 해당한다.",
+   "src": "Univ. of Regina Human Biomechanics · Joints",
+   "url": "https://opentextbooks.uregina.ca/humanbiomechanics/?p=64",
+   "status": "source_checked"
+  },
+  "hrs_joint2": {
+   "t": "joint",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "팔꿈치의 위팔자관절은 어떤 종류의 윤활관절로 분류되는가?",
+   "a": "경첩관절(접번관절)",
+   "o": [
+    "경첩관절(접번관절)",
+    "절구관절(구와관절)",
+    "안장관절(안상관절)",
+    "평면관절"
+   ],
+   "exp": "문 경첩처럼 한 방향으로 굽히고 펴는 경첩관절이다.",
+   "src": "OpenStax Anatomy & Physiology · 9장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_joint3": {
+   "t": "joint",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "엄지손가락의 첫째 손목손허리관절은 어떤 종류의 관절인가?",
+   "a": "안장관절(안상관절)",
+   "o": [
+    "안장관절(안상관절)",
+    "경첩관절(접번관절)",
+    "중쇠관절(차축관절)",
+    "절구관절(구와관절)"
+   ],
+   "exp": "큰마름뼈와 첫째 손허리뼈가 안장에 올라탄 모양으로 맞물리는 안장관절이다.",
+   "src": "OpenStax Anatomy & Physiology · 9장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_joint4": {
+   "t": "joint",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "고리중쇠관절(환축관절)은 어떤 종류의 관절인가?",
+   "a": "중쇠관절(차축관절)",
+   "o": [
+    "중쇠관절(차축관절)",
+    "경첩관절(접번관절)",
+    "융기관절(과상관절)",
+    "절구관절(구와관절)"
+   ],
+   "exp": "C1과 C2 사이의 관절로, 한 축을 중심으로 도는 중쇠관절이다.",
+   "src": "Univ. of Regina Human Biomechanics · Joints",
+   "url": "https://opentextbooks.uregina.ca/humanbiomechanics/?p=64",
+   "status": "source_checked"
+  },
+  "hrs_joint5": {
+   "t": "joint",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "중쇠관절과 경첩관절은 몇 축 관절로 분류되는가?",
+   "a": "1축 관절",
+   "o": [
+    "1축 관절",
+    "2축 관절",
+    "3축 관절",
+    "무축 관절"
+   ],
+   "exp": "둘 다 한 축을 중심으로만 움직인다. 융기관절과 안장관절은 2축 관절이다.",
+   "src": "OpenStax Anatomy & Physiology · 9장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_joint6": {
+   "t": "joint",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "노손목관절(요골수근관절)은 어떤 종류의 관절인가?",
+   "a": "융기관절(과상관절, 타원관절)",
+   "o": [
+    "융기관절(과상관절, 타원관절)",
+    "중쇠관절(차축관절)",
+    "안장관절(안상관절)",
+    "절구관절(구와관절)"
+   ],
+   "exp": "노손목관절은 2축으로 움직이는 융기관절로 분류된다.",
+   "src": "OpenStax Anatomy & Physiology · 9장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/9-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_term1": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "\"몸통에서 더 먼 쪽\"을 뜻하는 해부학 용어는?",
+   "a": "먼쪽(원위, distal)",
+   "o": [
+    "먼쪽(원위, distal)",
+    "몸쪽(근위, proximal)",
+    "안쪽(내측, medial)",
+    "얕은(천부, superficial)"
+   ],
+   "exp": "먼쪽은 팔다리에서 몸통이나 붙는 곳으로부터 더 먼 위치를 말한다. 손목은 팔꿈치보다 먼쪽에 있다.",
+   "src": "OpenStax Anatomy & Physiology · 1장 용어",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-key-terms",
+   "status": "source_checked"
+  },
+  "hrs_term2": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "해부학적 자세에서 엄지손가락은 새끼손가락의 어느 쪽에 있는가?",
+   "a": "가쪽(외측, lateral)",
+   "o": [
+    "가쪽(외측, lateral)",
+    "안쪽(내측, medial)",
+    "몸쪽(근위, proximal)",
+    "뒤쪽(후방, posterior)"
+   ],
+   "exp": "해부학적 자세는 손바닥이 앞을 향하므로 엄지가 가쪽에 온다.",
+   "src": "OpenStax Anatomy & Physiology · 1.6 Anatomical Terminology",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-6-anatomical-terminology",
+   "status": "source_checked"
+  },
+  "hrs_term3": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "몸을 앞과 뒤로 나누는 면은?",
+   "a": "이마면(관상면, frontal plane)",
+   "o": [
+    "이마면(관상면, frontal plane)",
+    "시상면(sagittal plane)",
+    "가로면(수평면, transverse plane)",
+    "정중시상면(midsagittal plane)"
+   ],
+   "exp": "이마면은 앞뒤, 시상면은 좌우, 가로면은 위아래로 나눈다.",
+   "src": "OpenStax Anatomy & Physiology · 1장 용어",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-key-terms",
+   "status": "source_checked"
+  },
+  "hrs_term4": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "몸을 왼쪽과 오른쪽으로 나누는 면은?",
+   "a": "시상면(sagittal plane)",
+   "o": [
+    "시상면(sagittal plane)",
+    "이마면(관상면, frontal plane)",
+    "가로면(수평면, transverse plane)",
+    "빗면(사선면, oblique plane)"
+   ],
+   "exp": "시상면은 몸이나 장기를 좌우로 나누는 수직면이다.",
+   "src": "OpenStax Anatomy & Physiology · 1.6 Anatomical Terminology",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-6-anatomical-terminology",
+   "status": "source_checked"
+  },
+  "hrs_term5": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "피부는 뼈와 비교해 어떤 위치에 있다고 말하는가?",
+   "a": "얕은 쪽(천부, superficial)",
+   "o": [
+    "얕은 쪽(천부, superficial)",
+    "깊은 쪽(심부, deep)",
+    "먼쪽(원위, distal)",
+    "아래쪽(하방, inferior)"
+   ],
+   "exp": "몸 표면에 가까우면 얕은, 표면에서 멀면 깊은 위치라고 한다.",
+   "src": "OpenStax Anatomy & Physiology · 1.6 Anatomical Terminology",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-6-anatomical-terminology",
+   "status": "source_checked"
+  },
+  "hrs_term6": {
+   "t": "term",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "해부학",
+   "base": 1,
+   "type": "ox",
+   "q": "O / X : 팔꿈치는 손목보다 몸쪽(근위, proximal)에 있다.",
+   "a": "O",
+   "o": [
+    "O",
+    "X"
+   ],
+   "exp": "몸쪽은 몸통이나 붙는 곳에 더 가까운 위치다. 팔꿈치는 손목보다 몸통에 가깝다.",
+   "src": "OpenStax Anatomy & Physiology · 1장 용어",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/1-key-terms",
+   "status": "source_checked"
+  },
+  "hrs_role1": {
+   "t": "role",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "기능해부학",
+   "base": 1,
+   "type": "mcq",
+   "q": "근육이 수축할 때 당겨져 움직이는 뼈에 붙은 끝을 무엇이라 하는가?",
+   "a": "닿는곳(정지, insertion)",
+   "o": [
+    "닿는곳(정지, insertion)",
+    "이는곳(기시, origin)",
+    "힘살(근복, belly)",
+    "힘줄집(건초)"
+   ],
+   "exp": "움직이는 뼈에 붙은 쪽이 닿는곳, 고정된 뼈에 붙은 쪽이 이는곳이다.",
+   "src": "OpenStax Anatomy & Physiology · 11장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/11-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_role2": {
+   "t": "role",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "어떤 움직임을 주로 만드는 근육을 무엇이라 하는가?",
+   "a": "주동근(agonist, prime mover)",
+   "o": [
+    "주동근(agonist, prime mover)",
+    "대항근(길항근, antagonist)",
+    "협력근(synergist)",
+    "고정근(fixator)"
+   ],
+   "exp": "주동근은 움직임을 주로 만들고, 협력근은 이를 돕는다. 대항근은 반대 움직임을 만든다.",
+   "src": "OpenStax Anatomy & Physiology · 11장 요약",
+   "url": "https://openstax.org/books/anatomy-and-physiology/pages/11-chapter-review",
+   "status": "source_checked"
+  },
+  "hrs_role3": {
+   "t": "role",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "팔꿈치를 굽힐 때 위팔두갈래근의 대항근(길항근)은?",
+   "a": "위팔세갈래근(상완삼두근)",
+   "o": [
+    "위팔세갈래근(상완삼두근)",
+    "위팔근(상완근)",
+    "위팔노근(상완요골근)",
+    "원엎침근(원회내근)"
+   ],
+   "exp": "굽힘의 주동근인 위팔두갈래근에 맞서는 근육은 팔꿈치를 펴는 위팔세갈래근이다.",
+   "src": "ACE · Muscles in Motion",
+   "url": "https://acefitness.org/blog/3580/muscles-in-motion",
+   "status": "source_checked"
+  },
+  "hrs_role4": {
+   "t": "role",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 3,
+   "type": "mcq",
+   "q": "근육이 힘을 내면서 길이가 늘어나는 수축은?",
+   "a": "편심성 수축(신장성, eccentric)",
+   "o": [
+    "편심성 수축(신장성, eccentric)",
+    "동심성 수축(단축성, concentric)",
+    "등척성 수축(isometric)",
+    "이완(relaxation)"
+   ],
+   "exp": "아령을 천천히 내릴 때의 위팔두갈래근처럼, 힘을 내며 길어지는 것이 편심성 수축이다.",
+   "src": "ACE · Muscles in Motion",
+   "url": "https://acefitness.org/blog/3580/muscles-in-motion",
+   "status": "source_checked"
+  },
+  "hrs_role5": {
+   "t": "role",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 4,
+   "type": "mcq",
+   "q": "힘은 내지만 관절 움직임이 보이지 않는 수축은?",
+   "a": "등척성 수축(isometric)",
+   "o": [
+    "등척성 수축(isometric)",
+    "동심성 수축(concentric)",
+    "편심성 수축(eccentric)",
+    "등장성 수축(isotonic)"
+   ],
+   "exp": "근육이 수축해도 물체나 관절이 움직이지 않으면 등척성 수축이다. 플랭크 자세가 대표적이다.",
+   "src": "UEN Anatomy & Physiology · Contraction Types",
+   "url": "https://uen.pressbooks.pub/anatomyphysiology/chapter/muscle-terminology-and-contraction-types/",
+   "status": "source_checked"
+  },
+  "hrs_leg1": {
+   "t": "leg",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "넙다리네갈래근(대퇴사두근)의 힘줄이 이어져 마지막에 닿는 곳은?",
+   "a": "정강뼈거친면(경골조면)",
+   "o": [
+    "정강뼈거친면(경골조면)",
+    "종아리뼈머리(비골두)",
+    "넙다리뼈 큰돌기(대전자)",
+    "발꿈치뼈융기(종골융기)"
+   ],
+   "exp": "네 갈래의 공통 힘줄이 무릎뼈를 거쳐 무릎인대로 이어지고 정강뼈거친면에 닿는다.",
+   "src": "OpenStax Anatomy & Physiology 2e · 11.6",
+   "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/11-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs",
+   "status": "source_checked"
+  },
+  "hrs_leg2": {
+   "t": "leg",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "중간볼기근(중둔근, gluteus medius)을 지배하는 신경은?",
+   "a": "위볼기신경(상둔신경)",
+   "o": [
+    "위볼기신경(상둔신경)",
+    "아래볼기신경(하둔신경)",
+    "궁둥신경(좌골신경)",
+    "넙다리신경(대퇴신경)"
+   ],
+   "exp": "위볼기신경은 중간볼기근, 작은볼기근, 넙다리근막긴장근을 지배한다.",
+   "src": "StatPearls · Superior Gluteal Nerve",
+   "url": "https://www.statpearls.com/point-of-care/29701",
+   "status": "source_checked"
+  },
+  "hrs_leg3": {
+   "t": "leg",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "큰볼기근(대둔근, gluteus maximus)을 지배하는 신경은?",
+   "a": "아래볼기신경(하둔신경)",
+   "o": [
+    "아래볼기신경(하둔신경)",
+    "위볼기신경(상둔신경)",
+    "폐쇄신경(obturator nerve)",
+    "넙다리신경(대퇴신경)"
+   ],
+   "exp": "아래볼기신경(L5~S2)은 큰볼기근만 지배한다.",
+   "src": "StatPearls · Gluteus Maximus",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK538193/",
+   "status": "source_checked"
+  },
+  "hrs_leg4": {
+   "t": "leg",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "엉덩허리근(장요근, iliopsoas)의 엉덩관절 작용은?",
+   "a": "굽힘(굴곡)",
+   "o": [
+    "굽힘(굴곡)",
+    "폄(신전)",
+    "벌림(외전)",
+    "안쪽돌림(내회전)"
+   ],
+   "exp": "큰허리근과 엉덩근이 넙다리뼈 작은돌기에 닿아 엉덩관절을 굽힌다.",
+   "src": "Cambrian College A&P · 7.6 Lower Limb Muscles",
+   "url": "https://ecampusontario.pressbooks.pub/cambriananatomyphys2e1msk/chapter/7-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs/",
+   "status": "source_checked"
+  },
+  "hrs_leg5": {
+   "t": "leg",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "기능해부학",
+   "base": 2,
+   "type": "mcq",
+   "q": "넙다리두갈래근(대퇴이두근)의 긴갈래가 일어나는 곳은?",
+   "a": "궁둥뼈결절(좌골결절)",
+   "o": [
+    "궁둥뼈결절(좌골결절)",
+    "엉덩뼈오목(장골와)",
+    "두덩뼈결합(치골결합)",
+    "앞아래엉덩뼈가시(전하장골극)"
+   ],
+   "exp": "넙다리두갈래근 긴갈래와 반힘줄근은 궁둥뼈결절에서 일어난다. 넙다리곧은근은 앞아래엉덩뼈가시에서 일어난다.",
+   "src": "Cambrian College A&P · 7.6 Lower Limb Muscles",
+   "url": "https://ecampusontario.pressbooks.pub/cambriananatomyphys2e1msk/chapter/7-6-appendicular-muscles-of-the-pelvic-girdle-and-lower-limbs/",
+   "status": "source_checked"
+  },
+  "hrs_plane3": {
+   "t": "plane",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "벌림(외전)과 모음(내전)이 일어나는 운동축은?",
+   "a": "시상축(전후축)",
+   "o": [
+    "시상축(전후축)",
+    "이마축(관상축, 좌우축)",
+    "수직축(세로축)",
+    "빗축(사선축)"
+   ],
+   "exp": "벌림과 모음은 이마면에서, 앞뒤로 지나는 시상축을 중심으로 일어난다.",
+   "src": "Pearson Study Guide · Planes and Axes",
+   "url": "https://www.pearson.com/channels/anp/study-guides/anatomical-terminology-planes-axes-and-directional-language",
+   "status": "source_checked"
+  },
+  "hrs_plane4": {
+   "t": "plane",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "가로면(수평면)에서 일어나는 돌림은 어느 축을 중심으로 하는가?",
+   "a": "수직축(세로축)",
+   "o": [
+    "수직축(세로축)",
+    "시상축(전후축)",
+    "이마축(좌우축)",
+    "축이 없다"
+   ],
+   "exp": "위아래로 지나는 수직축을 중심으로 가로면에서 돌림이 일어난다.",
+   "src": "Pearson Study Guide · Planes and Axes",
+   "url": "https://www.pearson.com/channels/anp/study-guides/anatomical-terminology-planes-axes-and-directional-language",
+   "status": "source_checked"
+  },
+  "hrs_plane5": {
+   "t": "plane",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "굽힘(굴곡)과 폄(신전)은 주로 어느 운동면에서 일어나는가?",
+   "a": "시상면(sagittal plane)",
+   "o": [
+    "시상면(sagittal plane)",
+    "이마면(관상면)",
+    "가로면(수평면)",
+    "빗면(사선면)"
+   ],
+   "exp": "굽힘과 폄은 시상면에서 관절각이 줄거나 늘어나는 움직임이다.",
+   "src": "Cambrian College A&P · Key Terms",
+   "url": "https://ecampusontario.pressbooks.pub/cambriananatomyphys2e1msk/chapter/chapter-1-key-terms/",
+   "status": "source_checked"
+  },
+  "hrs_arthro3": {
+   "t": "arthro",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "고정된 볼록면 위에서 오목면이 움직일 때, 구르기와 미끄러짐의 방향은?",
+   "a": "서로 같은 방향",
+   "o": [
+    "서로 같은 방향",
+    "서로 반대 방향",
+    "구르기만 일어남",
+    "미끄러짐만 일어남"
+   ],
+   "exp": "오목-볼록 규칙에서 움직이는 쪽이 오목면이면 구르기와 미끄러짐의 방향이 같다. 볼록면이 움직일 때는 반대다.",
+   "src": "Physiopedia · Arthrokinematics",
+   "url": "https://www.physio-pedia.com/Arthrokinematics?lang=en",
+   "status": "source_checked"
+  },
+  "hrs_arthro4": {
+   "t": "arthro",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "운동학",
+   "base": 3,
+   "type": "mcq",
+   "q": "넙다리뼈가 고정된 상태에서 무릎을 펼 때, 정강뼈의 미끄러짐 방향은? (오목-볼록 규칙 적용)",
+   "a": "앞쪽",
+   "o": [
+    "앞쪽",
+    "뒤쪽",
+    "안쪽",
+    "미끄러지지 않음"
+   ],
+   "exp": "오목한 정강뼈 관절면이 볼록한 넙다리뼈관절융기 위에서 움직이므로, 정강뼈가 움직이는 방향인 앞쪽으로 미끄러진다.",
+   "src": "Physiopedia · Arthrokinematics",
+   "url": "https://www.physio-pedia.com/Arthrokinematics?lang=en",
+   "status": "source_checked"
+  },
+  "hrs_exam1": {
+   "t": "exam",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "mcq",
+   "q": "맨손근력검사(MMT)에서 중력을 이기고 전체 관절가동범위를 움직이지만 저항은 이기지 못하는 등급은?",
+   "a": "3등급",
+   "o": [
+    "3등급",
+    "1등급",
+    "2등급",
+    "5등급"
+   ],
+   "exp": "3등급은 중력에 대항해 전체 범위를 움직이는 수준이다. 저항을 어느 정도 이기면 4등급이다.",
+   "src": "StatPearls · Muscle Strength Grading",
+   "url": "https://www.statpearls.com/point-of-care/25393",
+   "status": "source_checked"
+  },
+  "hrs_exam2": {
+   "t": "exam",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "mcq",
+   "q": "맨손근력검사에서 중력을 제거한 자세에서만 전체 범위를 움직일 수 있는 등급은?",
+   "a": "2등급",
+   "o": [
+    "2등급",
+    "1등급",
+    "3등급",
+    "4등급"
+   ],
+   "exp": "2등급은 중력이 제거된 자세에서 전체 범위를 움직이는 수준이다.",
+   "src": "StatPearls · Muscle Strength Grading",
+   "url": "https://www.statpearls.com/point-of-care/25393",
+   "status": "source_checked"
+  },
+  "hrs_exam3": {
+   "t": "exam",
+   "lv": 1,
+   "diff": "EASY",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "mcq",
+   "q": "맨손근력검사에서 수축은 있지만 관절 움직임을 완성하지 못하는 등급은?",
+   "a": "1등급",
+   "o": [
+    "1등급",
+    "0등급",
+    "2등급",
+    "3등급"
+   ],
+   "exp": "1등급은 약한 수축만 나타나는 상태다. 수축이 전혀 없으면 0등급이다.",
+   "src": "StatPearls · Muscle Strength Grading",
+   "url": "https://www.statpearls.com/point-of-care/25393",
+   "status": "source_checked"
+  },
+  "hrs_exam4": {
+   "t": "exam",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "mcq",
+   "q": "오른쪽 다리로 섰을 때 왼쪽 골반이 아래로 처졌다. 약화를 먼저 의심할 근육은? (가상 사례)",
+   "a": "오른쪽 중간볼기근",
+   "o": [
+    "오른쪽 중간볼기근",
+    "왼쪽 중간볼기근",
+    "오른쪽 넙다리네갈래근",
+    "왼쪽 큰볼기근"
+   ],
+   "exp": "한 발로 설 때 반대쪽 골반이 처지면 트렌델렌부르크 징후 양성이다. 딛고 있는 쪽 엉덩관절 벌림근의 약화를 시사한다.",
+   "src": "StatPearls · Trendelenburg Sign",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK555987/",
+   "status": "source_checked"
+  },
+  "hrs_exam5": {
+   "t": "exam",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "mcq",
+   "q": "트렌델렌부르크 징후가 양성일 때 손상을 의심할 수 있는 신경은?",
+   "a": "위볼기신경(상둔신경)",
+   "o": [
+    "위볼기신경(상둔신경)",
+    "아래볼기신경(하둔신경)",
+    "넙다리신경(대퇴신경)",
+    "정강신경(경골신경)"
+   ],
+   "exp": "위볼기신경이 손상되면 중간볼기근이 약해져 특징적인 보행이 나타난다. 다른 원인도 있어 추가 평가가 필요하다.",
+   "src": "StatPearls · Superior Gluteal Nerve",
+   "url": "https://www.statpearls.com/point-of-care/29701",
+   "status": "source_checked"
+  },
+  "hrs_exam6": {
+   "t": "exam",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "임상평가 및 임상추론",
+   "base": 4,
+   "type": "ox",
+   "q": "O / X : 맨손근력검사 5등급은 검사자의 강한 저항에도 전체 범위의 움직임을 유지하는 상태이다.",
+   "a": "O",
+   "o": [
+    "O",
+    "X"
+   ],
+   "exp": "5등급은 검사자의 최대 저항을 이기는 정상 근력이다.",
+   "src": "StatPearls · Muscle Strength Grading",
+   "url": "https://www.statpearls.com/point-of-care/25393",
+   "status": "source_checked"
+  },
+  "hrs_clinic1": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "앞십자인대(전방십자인대, ACL) 급성 파열을 확인할 때 가장 민감하고 특이도도 높다고 알려진 이학적 검사는?",
+   "a": "라크만 검사(Lachman test)",
+   "o": [
+    "라크만 검사(Lachman test)",
+    "앞당김 검사(anterior drawer test)",
+    "맥머레이 검사(McMurray test)",
+    "톰슨 검사(Thompson test)"
+   ],
+   "exp": "여러 연구에서 라크만 검사는 앞당김 검사보다 민감도가 높았다. 확진은 MRI나 관절경으로 한다.",
+   "src": "StatPearls · Lachman Test",
+   "url": "https://www.statpearls.com/point-of-care/23995",
+   "status": "source_checked"
+  },
+  "hrs_clinic2": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "농구 선수가 상대와 부딪히지 않고 방향을 바꾸다 무릎을 다쳤다. 비접촉성 앞십자인대(전방십자인대) 손상에서 흔한 무릎 자세는? (가상 사례)",
+   "a": "살짝 굽힌 상태의 밖굽이(외반)",
+   "o": [
+    "살짝 굽힌 상태의 밖굽이(외반)",
+    "최대로 굽힌 상태의 안굽이(내반)",
+    "완전히 편 상태의 뒤쪽 밀림",
+    "90° 굽힘에서의 순수 압박"
+   ],
+   "exp": "대부분 비접촉 회전 동작에서 무릎이 약간 굽고 밖굽이된 채 정강뼈가 앞으로 밀리며 생긴다.",
+   "src": "StatPearls · Anterior Cruciate Ligament Knee Injury",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK499848/",
+   "status": "source_checked"
+  },
+  "hrs_clinic3": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "유착성 관절주머니염(동결견, frozen shoulder)에서 전형적으로 가장 크게 제한되는 어깨 움직임은?",
+   "a": "가쪽돌림(외회전)",
+   "o": [
+    "가쪽돌림(외회전)",
+    "안쪽돌림(내회전)",
+    "폄(신전)",
+    "모음(내전)"
+   ],
+   "exp": "오목위팔관절 관절주머니의 섬유화로 움직임이 줄며, 가쪽돌림 제한이 특징적이다.",
+   "src": "StatPearls · Adhesive Capsulitis",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482162/",
+   "status": "source_checked"
+  },
+  "hrs_clinic4": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "다음 중 유착성 관절주머니염(동결견)과 관련이 잘 알려진 동반 질환은?",
+   "a": "당뇨병",
+   "o": [
+    "당뇨병",
+    "철결핍빈혈",
+    "천식",
+    "통풍"
+   ],
+   "exp": "당뇨병과 갑상샘 질환이 있으면 더 잘 생기고, 당뇨병이 있으면 치료 결과가 좋지 않을 수 있다.",
+   "src": "StatPearls · Adhesive Capsulitis (Frozen Shoulder)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK532955/",
+   "status": "source_checked"
+  },
+  "hrs_clinic5": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "허리 통증과 함께 엄지발가락 폄과 엉덩관절 벌림 힘이 약하다. 먼저 의심할 신경뿌리는? (가상 사례)",
+   "a": "L5",
+   "o": [
+    "L5",
+    "L3",
+    "L4",
+    "S1"
+   ],
+   "exp": "엄지발가락 폄과 엉덩관절 벌림 약화는 L5 신경뿌리병증에서 나타나는 소견이다.",
+   "src": "StatPearls · NBK507908 (요추 신경뿌리 검사)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+   "status": "source_checked"
+  },
+  "hrs_clinic6": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "다리로 뻗치는 통증이 있고 발목반사(아킬레스힘줄반사)가 사라졌다. 먼저 의심할 신경뿌리는? (가상 사례)",
+   "a": "S1",
+   "o": [
+    "S1",
+    "L3",
+    "L4",
+    "L5"
+   ],
+   "exp": "발목반사 소실은 S1 신경뿌리 압박에서 나타나는 대표 소견이다.",
+   "src": "StatPearls · NBK507908 (요추 신경뿌리 검사)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+   "status": "source_checked"
+  },
+  "hrs_clinic7": {
+   "t": "clinic",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "발목 등쪽굽힘(배측굴곡)이 약하고 무릎반사가 사라졌다. 가장 잘 맞는 신경뿌리병증은? (가상 사례)",
+   "a": "L4",
+   "o": [
+    "L4",
+    "L2",
+    "L5",
+    "S1"
+   ],
+   "exp": "L4 신경뿌리병증에서는 발목 등쪽굽힘 약화와 무릎반사 소실이 나타날 수 있다.",
+   "src": "StatPearls · NBK507908 (요추 신경뿌리 검사)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+   "status": "source_checked"
+  },
+  "hrs_clinic8": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "곧은다리올림 검사(하지직거상 검사, SLR)를 양성으로 보는 경우는?",
+   "a": "70° 아래에서 무릎 아래로 뻗치는 증상이 재현될 때",
+   "o": [
+    "70° 아래에서 무릎 아래로 뻗치는 증상이 재현될 때",
+    "90°를 넘을 때 허벅지 뒤가 당길 때",
+    "각도와 관계없이 허리만 뻐근할 때",
+    "다리를 내릴 때만 무릎에서 소리가 날 때"
+   ],
+   "exp": "70°보다 낮은 각도에서 무릎 아래로 내려가는 증상이 재현되면 라세그 징후 양성으로 본다.",
+   "src": "StatPearls · NBK507908 (요추 신경뿌리 검사)",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK507908/",
+   "status": "source_checked"
+  },
+  "hrs_clinic9": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "한쪽 얼굴과 팔의 마비가 다리보다 뚜렷한 뇌졸중에서 먼저 떠올릴 혈관은?",
+   "a": "중간대뇌동맥(중대뇌동맥, MCA)",
+   "o": [
+    "중간대뇌동맥(중대뇌동맥, MCA)",
+    "앞대뇌동맥(전대뇌동맥, ACA)",
+    "뒤대뇌동맥(후대뇌동맥, PCA)",
+    "뒤아래소뇌동맥(후하소뇌동맥, PICA)"
+   ],
+   "exp": "중간대뇌동맥 영역에서는 반대쪽 얼굴과 팔의 마비가 다리보다 심하다.",
+   "src": "MSD Manual · Selected Stroke Syndromes",
+   "url": "https://www.msdmanuals.com/professional/multimedia/table/selected-stroke-syndromes",
+   "status": "source_checked"
+  },
+  "hrs_clinic10": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "반대쪽 다리의 마비가 가장 두드러지는 뇌졸중에서 먼저 떠올릴 혈관은?",
+   "a": "앞대뇌동맥(전대뇌동맥, ACA)",
+   "o": [
+    "앞대뇌동맥(전대뇌동맥, ACA)",
+    "중간대뇌동맥(중대뇌동맥, MCA)",
+    "뒤대뇌동맥(후대뇌동맥, PCA)",
+    "뒤아래소뇌동맥(후하소뇌동맥, PICA)"
+   ],
+   "exp": "앞대뇌동맥 증후군에서는 반대쪽 반신마비가 다리에서 가장 심하다.",
+   "src": "MSD Manual · Selected Stroke Syndromes",
+   "url": "https://www.msdmanuals.com/professional/multimedia/table/selected-stroke-syndromes",
+   "status": "source_checked"
+  },
+  "hrs_clinic11": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "오른쪽 중간대뇌동맥(중대뇌동맥) 뇌졸중 환자가 식판 왼쪽 음식을 남긴다. 이 현상은? (가상 사례)",
+   "a": "왼쪽 편측무시",
+   "o": [
+    "왼쪽 편측무시",
+    "오른쪽 편측무시",
+    "브로카 실어증",
+    "안면신경마비"
+   ],
+   "exp": "오른쪽 중간대뇌동맥 뇌졸중에서는 왼쪽을 무시하는 증상이 나타날 수 있다. 시야 장애도 함께 확인해야 한다.",
+   "src": "PMC7528571 · 뇌졸중 혈관별 증상 표",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7528571/table/T5",
+   "status": "source_checked"
+  },
+  "hrs_clinic12": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "파킨슨병의 대표 운동 증상 묶음으로 알맞은 것은?",
+   "a": "운동완만, 안정 시 떨림, 경직",
+   "o": [
+    "운동완만, 안정 시 떨림, 경직",
+    "실어증, 편측무시, 반맹",
+    "근육 위축, 반사 소실, 감각 소실",
+    "어지럼, 이명, 난청"
+   ],
+   "exp": "파킨슨병은 움직임이 느려지는 운동완만과 함께 안정 시 떨림이나 경직이 나타난다.",
+   "src": "StatPearls · Parkinson Disease",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK470193/",
+   "status": "source_checked"
+  },
+  "hrs_clinic13": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "오타와 발목 규칙에서 엑스레이가 필요하다고 보는 체중 지지 기준은?",
+   "a": "다친 직후와 진료 시 모두 네 걸음을 걷지 못함",
+   "o": [
+    "다친 직후와 진료 시 모두 네 걸음을 걷지 못함",
+    "다친 다음 날 한 발로 1분을 서지 못함",
+    "발끝으로 열 걸음을 걷지 못함",
+    "계단 세 칸을 오르지 못함"
+   ],
+   "exp": "복사뼈 뒤쪽 가장자리나 끝의 압통, 또는 직후와 진료 시 모두 네 걸음을 걷지 못하면 촬영을 권한다.",
+   "src": "NSW ACI · Ottawa Ankle Rules",
+   "url": "https://aci.health.nsw.gov.au/ecat/appendices/ottawa-ankle-adult",
+   "status": "source_checked"
+  },
+  "hrs_clinic14": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "손목굴증후군(수근관증후군)에서 눌리는 신경은?",
+   "a": "정중신경",
+   "o": [
+    "정중신경",
+    "자신경(척골신경)",
+    "노신경(요골신경)",
+    "근육피부신경(근피신경)"
+   ],
+   "exp": "정중신경이 손목굴을 지나며 눌려 저림과 통증이 생긴다. 엄지두덩 위축은 늦게 나타나는 특이적 소견이다.",
+   "src": "Am Fam Physician 2024 · Carpal Tunnel Syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39028782/",
+   "status": "source_checked"
+  },
+  "hrs_clinic15": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "가벼운 손목굴증후군(수근관증후군)에서 야간 부목의 손목 각도로 권하는 것은?",
+   "a": "중립 자세",
+   "o": [
+    "중립 자세",
+    "최대 굽힘",
+    "최대 폄",
+    "최대 자쪽치우침(척측편위)"
+   ],
+   "exp": "야간만 착용해도 계속 착용하는 것과 효과가 비슷하고, 중립 부목이 폄 부목보다 나을 수 있다.",
+   "src": "Am Fam Physician 2024 · Carpal Tunnel Syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39028782/",
+   "status": "source_checked"
+  },
+  "hrs_clinic16": {
+   "t": "clinic",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "허리 통증 환자가 회음부 감각이 둔하고 소변이 나오지 않는다고 한다. 가장 먼저 할 일은? (가상 사례)",
+   "a": "즉시 응급 진료로 의뢰한다",
+   "o": [
+    "즉시 응급 진료로 의뢰한다",
+    "허리 견인치료를 시작한다",
+    "코어 운동을 가르치고 1주 뒤 재평가한다",
+    "온열치료 후 경과를 본다"
+   ],
+   "exp": "안장 부위 감각 저하와 소변 정체는 말총증후군(마미증후군)의 위험 신호다. 신속한 응급 평가가 필요하다.",
+   "src": "Am J Emerg Med 2020 · Cauda Equina Syndrome",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31471075/",
+   "status": "source_checked"
+  },
+  "hrs_clinic17": {
+   "t": "clinic",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "T4 척수손상 환자가 운동 중 갑자기 심한 두통을 호소하고 혈압이 크게 올랐다. 가장 먼저 할 일은? (가상 사례)",
+   "a": "상체를 세워 앉히고 조이는 옷을 푼다",
+   "o": [
+    "상체를 세워 앉히고 조이는 옷을 푼다",
+    "머리를 낮추고 다리를 올린다",
+    "운동 강도를 높인다",
+    "바로 눕혀 이불을 덮는다"
+   ],
+   "exp": "자율신경 반사이상이 의심된다. 바로 앉혀 혈압을 낮추고, 방광 팽창 같은 원인을 찾아 없애며 도움을 요청한다.",
+   "src": "CMAJ 2012 · Autonomic Dysreflexia",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3255181",
+   "status": "source_checked"
+  },
+  "hrs_clinic18": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "자율신경 반사이상(autonomic dysreflexia)이 주로 생기는 척수손상 높이는?",
+   "a": "T6 또는 그 위",
+   "o": [
+    "T6 또는 그 위",
+    "T12 또는 그 아래",
+    "L2 또는 그 아래",
+    "S2 또는 그 아래"
+   ],
+   "exp": "T6이나 그 위 손상에서 주로 나타나고, T10 아래 손상에서는 드물다.",
+   "src": "StatPearls · Autonomic Dysreflexia",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK482434/",
+   "status": "source_checked"
+  },
+  "hrs_clinic19": {
+   "t": "clinic",
+   "lv": 2,
+   "diff": "NORMAL",
+   "subj": "질환별 물리치료",
+   "base": 3,
+   "type": "mcq",
+   "q": "강직(경직, spasticity)의 특징으로 알맞은 것은?",
+   "a": "빠르게 늘일수록 저항이 커진다",
+   "o": [
+    "빠르게 늘일수록 저항이 커진다",
+    "속도와 관계없이 저항이 일정하다",
+    "빠르게 늘일수록 저항이 줄어든다",
+    "쉴 때 규칙적으로 떨린다"
+   ],
+   "exp": "강직은 위운동신경세포 손상으로 생기며, 늘이는 속도에 따라 근긴장이 커진다.",
+   "src": "StatPearls · Spasticity",
+   "url": "https://www.statpearls.com/articlelibrary/viewarticle/29252",
+   "status": "source_checked"
+  },
+  "hrs_clinic20": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "수정 애쉬워스 척도(Modified Ashworth Scale) 4등급에 해당하는 상태는?",
+   "a": "굽힘이나 폄 상태로 굳어 움직이지 않는다",
+   "o": [
+    "굽힘이나 폄 상태로 굳어 움직이지 않는다",
+    "근긴장 증가가 없다",
+    "운동범위 끝에서만 약한 저항이 있다",
+    "저항이 있지만 쉽게 움직인다"
+   ],
+   "exp": "0등급은 근긴장 증가가 없는 상태, 4등급은 굽힘이나 폄 상태로 뻣뻣하게 굳은 상태다.",
+   "src": "StatPearls · Modified Ashworth Scale",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK554572/",
+   "status": "source_checked"
+  },
+  "hrs_clinic21": {
+   "t": "clinic",
+   "lv": 3,
+   "diff": "HARD",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "만성폐쇄폐질환 환자에게 입술 오므리기 호흡을 가르치는 까닭으로 알맞은 것은?",
+   "a": "날숨 때 기도 안 압력을 유지해 기도가 일찍 닫히는 것을 줄인다",
+   "o": [
+    "날숨 때 기도 안 압력을 유지해 기도가 일찍 닫히는 것을 줄인다",
+    "들숨 때 가슴우리를 고정한다",
+    "호흡수를 빠르게 늘린다",
+    "날숨을 짧게 끊어 공기를 남긴다"
+   ],
+   "exp": "날숨에 작은 양압이 생겨 기도 허탈과 공기 갇힘을 줄이고 숨참을 덜어 준다.",
+   "src": "StatPearls · Pursed-lip Breathing",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK545289/",
+   "status": "source_checked"
+  },
+  "hrs_clinic22": {
+   "t": "clinic",
+   "lv": 4,
+   "diff": "EXPERT",
+   "subj": "질환별 물리치료",
+   "base": 4,
+   "type": "mcq",
+   "q": "왼발로 한 발 서기를 할 때 오른쪽 골반이 내려간다. 먼저 강화를 고려할 근육 조합은? (가상 사례)",
+   "a": "왼쪽 중간볼기근과 작은볼기근",
+   "o": [
+    "왼쪽 중간볼기근과 작은볼기근",
+    "오른쪽 중간볼기근과 작은볼기근",
+    "왼쪽 넙다리네갈래근",
+    "오른쪽 큰허리근"
+   ],
+   "exp": "골반이 내려간 쪽이 아니라 딛고 있는 쪽의 엉덩관절 벌림근 약화를 뜻한다. 통증과 다른 원인도 함께 평가한다.",
+   "src": "StatPearls · Trendelenburg Sign",
+   "url": "https://www.ncbi.nlm.nih.gov/books/NBK555987/",
+   "status": "source_checked"
+  }
+ }
+}

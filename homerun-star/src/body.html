@@ -1,0 +1,65 @@
+<div id="stage"><canvas id="gl" aria-label="홈런 스타 3D 경기 화면"></canvas><canvas id="xf" aria-hidden="true"></canvas><div id="flash"></div></div>
+<section class="scr" id="menu">
+  <div class="shade"></div>
+  <header class="bar"><button class="chip" id="bProf" type="button"><b id="pName">선수</b><span id="pLv">Lv.1</span><i><i id="pXp"></i></i></button><span class="chip coin"><span data-ic="coin"></span><b data-coin>0</b></span></header>
+  <div class="mbox">
+    <h1 class="logo"><img data-art="logo" alt="HOME RUN STAR 홈런 스타"><i></i></h1>
+    <dl class="best"><div><dt><img data-art="laurel" alt=""><span>최고 득점</span><img data-art="laurel" class="fl" alt=""></dt><dd id="mRuns"></dd></div><div><dt><img data-art="laurel" alt=""><span>최고 비거리</span><img data-art="laurel" class="fl" alt=""></dt><dd id="mBest"></dd></div><div><dt><img data-art="laurel" alt=""><span>연속 정답</span><img data-art="laurel" class="fl" alt=""></dt><dd id="mCombo"></dd></div></dl>
+    <div id="mode" role="group" aria-label="경기 모드"><button type="button" data-m="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9.6"/><path d="M6.200 4.600c3.200 4 3.200 10.800 0 14.800M17.800 4.600c-3.200 4-3.200 10.800 0 14.800M6.300 8.200l2.800-.9M7 12h2.700M6.300 15.800l2.800.9M17.700 8.200l-2.800-.9M17 12h-2.700M17.700 15.800l-2.800.9"/></svg>학습 경기</button><button type="button" data-m="free"><img data-art="i_bat" alt="">자유 연습</button><button type="button" data-m="exam"><img data-art="i_cup" alt="">시험 경기</button></div><p id="modeD"></p>
+    <button id="bResume" class="pl8" type="button" hidden><img data-art="resume" alt=""><svg viewBox="0 0 24 24"><path d="M5 3.500 20 12 5 20.500z" fill="#e9ecff" stroke="#6d6aa8" stroke-width="1.500" stroke-linejoin="round"/></svg><span id="bResumeT"></span></button>
+    <button id="bPlay" class="pl8" type="button"><i class="gl"></i><img data-art="play" alt="플레이 볼!"><i class="sw"></i></button>
+    <nav><button id="bShop" type="button"><svg class="hx" viewBox="0 0 112 98" preserveAspectRatio="none"><path d="M27 1.500h58l25.500 47.500L85 96.500H27L1.500 49z"/></svg><img data-art="n_bat" alt=""><span>방망이</span></button><button id="bNote" type="button"><svg class="hx" viewBox="0 0 112 98" preserveAspectRatio="none"><path d="M27 1.500h58l25.500 47.500L85 96.500H27L1.500 49z"/></svg><img data-art="n_book" alt=""><span>오답노트</span><em id="noteN" hidden></em></button><button id="bRec" type="button"><svg class="hx" viewBox="0 0 112 98" preserveAspectRatio="none"><path d="M27 1.500h58l25.500 47.500L85 96.500H27L1.500 49z"/></svg><img data-art="n_bar" alt=""><span>기록</span></button><button id="bSet" type="button"><svg class="hx" viewBox="0 0 112 98" preserveAspectRatio="none"><path d="M27 1.500h58l25.500 47.500L85 96.500H27L1.500 49z"/></svg><img data-art="n_gear" alt=""><span>설정</span></button></nav>
+    <p id="storeWarn" hidden>이 브라우저에서는 기록을 저장할 수 없어요. 창을 닫으면 사라져요.</p>
+  </div>
+</section>
+<section class="scr" id="hud">
+  <div id="sb"><span class="inn"><b id="hInn">1회</b><small id="hAb"></small></span><div class="sc"><small id="hTeam">우리 팀</small><b id="hScore">0</b><b id="hOpp">0</b></div><div class="so" id="hS">S<i></i><i></i></div><div class="so o" id="hO">O<i></i><i></i></div></div>
+  <div class="hr"><span class="chip coin"><span data-ic="coin"></span><b id="hCoin">0</b></span><button id="bPause" type="button" aria-label="일시 정지"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg></button></div>
+  <div id="rside"><svg id="mini" viewBox="0 0 100 100" role="img" aria-label="베이스별 주자"><path d="M50 84 6 40a62 62 0 0 1 88 0z" fill="#35594a"/><path d="m50 84 32-34-32-32-32 32z" fill="#8d6c60"/><path d="m50 74 22-24-22-22-22 22z" fill="#426b55"/><g class="b"><rect id="mb1" x="75" y="43" width="14" height="14" transform="rotate(45 82 50)"/><rect id="mb2" x="43" y="11" width="14" height="14" transform="rotate(45 50 18)"/><rect id="mb3" x="11" y="43" width="14" height="14" transform="rotate(45 18 50)"/></g><path d="M44 80h12v6l-6 6-6-6z" fill="#fff"/><circle id="mbR" r="7" fill="#f2c163" stroke="#fff" stroke-width="2.5" style="display:none"/></svg><div id="hStreakB"><span>연속 정답</span><b id="hStreak">0</b></div><div id="hDistB"><img data-art="ball" alt="최고 비거리"><b id="hDist">0 m</b></div><img id="hBat" alt=""><span id="hGold" hidden></span></div>
+  <div id="judge" aria-live="polite"></div><div id="timing"></div><div id="shout" aria-live="polite"></div>
+  <div id="meter" hidden><small id="meterT"></small><b id="meterN">0</b><span>m</span></div>
+  <div id="pad"><p id="tip" hidden></p><div id="gauge" data-t="0"><div id="gz"><i><u>MISS</u></i><i><u>GOOD</u></i><i><u>GREAT</u></i><i><u>EXC</u></i><i><u>PERFECT</u></i></div><div id="gn"><b><span id="gv">0</span><small id="gt"></small></b></div></div><button id="bHit" type="button"><svg viewBox="0 0 24 28" aria-hidden="true"><path d="M9 14V4a2 2 0 0 1 4 0v8l1-.3a2 2 0 0 1 2.300 1l.7-.2a2 2 0 0 1 2.400 1.100c1.600.1 2.600 1.300 2.600 3v3c0 4-2.500 7-7 7-4 0-5.500-2-7-4.600L4.400 17.500c-.8-1.500 1-3 2.400-1.900z" fill="#f6dcc0" stroke="#4a3a50" stroke-width="1.200"/></svg><span id="bHitT">꾹 누르기</span></button></div>
+</section>
+<section class="scr" id="modes">
+  <header class="top"><button class="back" id="modeX" type="button" aria-label="처음으로"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button><h2 class="ttl"><svg viewBox="0 0 44 36" aria-hidden="true"><g fill="none" stroke="#f0cf95" stroke-linecap="round"><path d="M5 30 31 8" stroke-width="3"/><path d="M24 14 36 4" stroke-width="7"/><path d="M39 30 13 8" stroke-width="3"/><path d="M20 14 8 4" stroke-width="7"/></g></svg>경기 모드 선택</h2></header>
+  <div id="cards" role="group" aria-label="경기 모드">
+    <button type="button" data-m="learn"><span class="art"><img data-art="c1" class="p0" alt=""><img data-art="ball" class="p2 oball" alt=""></span><svg class="ico" viewBox="0 0 48 40"><path d="M4 7v28h16c2 0 3 1 4 2 1-1 2-2 4-2h16V7" fill="none" stroke="#e5b978" stroke-width="2.500"/><path d="M24 34V9c-3-4-9-5-16-5v26c7 0 13 1 16 4zm0 0V9c3-4 9-5 16-5v26c-7 0-13 1-16 4z" fill="#e9e4e6" stroke="#151a30" stroke-width="1.500"/></svg><b>학습 경기</b><small>문제를 풀며<br>학습하는 경기</small><i class="sw2"></i></button>
+    <button type="button" data-m="free"><span class="art"><img data-art="c3" class="p0" alt=""><span class="p2 obat"><img data-art="b_body_h" class="mh2" data-fit="b_body_h" alt=""><img data-art="b_body" data-fit="b_body" alt=""><img data-art="b_arm" data-fit="b_arm" alt=""></span></span><svg class="ico" viewBox="0 0 48 48"><g fill="none" stroke="#f1e6d6" stroke-width="2.600"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="10"/><path d="M24 2v12M24 34v12M2 24h12M34 24h12"/></g><circle cx="24" cy="24" r="2.800" fill="#f1e6d6"/></svg><b>자유 연습</b><small>타격 감각을<br>연습하는 경기</small><i class="sw2"></i></button>
+    <button type="button" data-m="exam"><span class="art"><img data-art="c3" class="p0 fx" alt=""><img data-art="cup" class="p2 ocup" alt=""></span><svg class="ico" viewBox="0 0 48 44"><path d="M12 8H4c0 9 4 13 11 14M36 8h8c0 9-4 13-11 14" fill="none" stroke="#f1e6d6" stroke-width="2.600"/><path d="M12 3h24c0 15-3 24-12 26C15 27 12 18 12 3z" fill="#e9e4e6"/><path d="m24 9 2 4.200 4.600.5-3.400 3.100 1 4.500-4.200-2.300-4.200 2.300 1-4.500-3.400-3.100 4.600-.5z" fill="#1d2550"/><path d="M22 29h4v6h-4zM15 36h18v5H15z" fill="#e5b978"/></svg><b>시험 경기</b><small>실전처럼<br>기록에 도전하는 경기</small><i class="sw2"></i></button>
+    <button type="button" data-m="league"><span class="art lgart"><img data-art="c1" class="p0 fx" alt=""><span class="p2" id="lgArt"></span></span><svg class="ico" viewBox="0 0 48 44"><g fill="none" stroke="#f1e6d6" stroke-width="2.600" stroke-linejoin="round"><path d="M4 6h17v14c0 7-4 11-8.500 14C8 31 4 27 4 20z"/><path d="M27 6h17v14c0 7-4 11-8.500 14C31 31 27 27 27 20z"/></g><path d="m25 1-5 19h5l-3 21 9-25h-5l4-15z" fill="#e5b978"/></svg><b>학년 대항전</b><small>우리 학년을 대표하는<br>학습 야구 리그</small><i class="sw2"></i></button>
+  </div>
+  <p id="cardT"></p>
+</section>
+<section class="scr" id="over">
+  <header class="top"><button class="back" id="oBack" type="button" aria-label="처음으로"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button></header>
+  <div class="oc2"><h2 id="oT" class="ttl"></h2>
+    <div class="ocard"><div id="oG" hidden><svg viewBox="0 0 200 150" aria-hidden="true"></svg><b></b></div><small class="ol" id="oL">최종 득점</small><b id="oScore"></b><p id="oSub"></p>
+      <dl id="oMain"></dl><p class="oc"><span data-ic="coin"></span><b id="oCoin"></b><small id="oXp"></small></p><ul id="oX"></ul><button id="oBox" class="main gold" type="button" hidden>희귀 방망이 상자 열기</button>
+      <div id="oTabs" role="group" aria-label="결과 종류"><button type="button" data-o="g">경기 기록</button><button type="button" data-o="l">학습 성적표</button></div><div id="oGame"></div><div id="oLearn" hidden></div></div>
+    <div class="obtn"><button id="oAgain" class="main" type="button">한 경기 더</button><button id="oShop" class="sub" type="button"><img data-art="n_bat" alt="">방망이</button><button id="oHome" class="sub" type="button"><svg viewBox="0 0 24 24"><path d="M12 3 2 12h3v8h5v-6h4v6h5v-8h3z" fill="#e9e6ee"/></svg>처음으로</button></div></div>
+</section>
+<section class="scr" id="shop">
+  <header class="top"><button class="back" id="shopX" type="button" aria-label="돌아가기"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button><h2 class="ttl l">내 방망이</h2><span class="chip coin"><span data-ic="coin"></span><b data-coin>0</b></span></header>
+  <div class="shb"><div id="shopTab" role="group" aria-label="목록"><button type="button" data-t="own"><img data-art="n_bat" alt="">내 방망이</button><button type="button" data-t="all"><svg viewBox="0 0 24 24"><path d="M3 9 5 3h14l2 6v2h-1v10H4V11H3zm5 5v7h4v-7z" fill="currentColor"/></svg>상점</button></div>
+    <div class="det"><div class="stage"><i class="halo"></i><img id="dImg" alt=""><i class="floor"></i></div><div class="inf"><h2 id="dN"></h2><span id="dR"></span><p id="dSt" aria-hidden="true"></p><p id="dF"></p><div class="mt"><span>파워</span><b id="dPn"></b><i><i id="dP"></i></i></div><div class="mt"><span>정확도</span><b id="dWn"></b><i><i id="dW"></i></i></div><div class="mt"><span>배트 속도</span><b id="dSn"></b><i><i id="dS"></i></i></div><small class="fine2">정확도 = PERFECT 구간 넓이 · 배트 속도 = 게이지 바늘 속도(낮을수록 맞추기 쉬움)</small></div><button id="dBtn" class="main" type="button"></button></div>
+    <div id="grid"></div></div>
+</section>
+<section class="scr" id="note">
+  <header class="top"><button class="back" id="noteX" type="button" aria-label="돌아가기"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button><h2 class="ttl l" id="nT">오답노트</h2></header>
+  <div id="nTabs" role="group" aria-label="기록 종류"><button type="button" data-n="w">오답노트</button><button type="button" data-n="r">경기 기록</button><button type="button" data-n="l">학습 성적표</button></div>
+  <div class="nb"><div id="nCat" role="group" aria-label="분류"></div><div id="nBody"></div></div>
+</section>
+<div id="tense" data-v="0"></div>
+<div id="modal"><div id="sheet" role="dialog" aria-modal="true" tabindex="-1"></div></div>
+<div id="toast" role="status"></div>
+<div id="banner" role="status"><b id="bnA"></b><span id="bnB"></span></div>
+<div id="veil"></div>
+
+<section class="scr" id="league">
+  <header class="top"><button class="back" id="lgX" type="button" aria-label="모드 선택으로"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button><h2 class="ttl l">학년 대항전</h2><button class="chip" id="lgNet" type="button"></button></header>
+  <div id="lgTabs" role="group" aria-label="대항전 메뉴"></div><div id="lgBody"></div>
+</section>
+<section class="scr" id="champ">
+  <header class="top"><button class="back" id="chX" type="button" aria-label="돌아가기"><svg viewBox="0 0 32 20"><path d="M12 2 3 10l9 8M4 10h26" fill="none" stroke="currentColor" stroke-width="3.4"/></svg></button></header><div id="chB"></div>
+</section>
+<div id="vs" aria-live="polite" hidden></div><div id="cer" hidden></div>
