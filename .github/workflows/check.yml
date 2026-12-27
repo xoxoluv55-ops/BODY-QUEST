@@ -1,0 +1,22 @@
+# 올리기 전 자동 검사 (화면이 열리는지, 문제 자료가 맞는지)
+name: check
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["--only=소화계 단계", "--skip=소화계 단계"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tests/smoke.mjs "${{ matrix.part }}"

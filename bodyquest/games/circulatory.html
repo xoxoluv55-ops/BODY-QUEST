@@ -1319,6 +1319,7 @@ function resolveFork(note, timeout) {
   if (!F || F.slot !== note.fork) return;
   G.fork = null;
   const q = F.q, ok = !timeout && note.lane === F.correctLane;
+  if (window.__bqWrong) window.__bqWrong(q.id, ok);
   const x = L.x0 + L.areaW / 2;
   if (!timeout) burst(laneX(note.lane), L.judgeY, ok ? ECG : ART, 14);
   if (ok) {
@@ -1381,6 +1382,7 @@ function answerQuiz(oi) {
   const Q = G.quiz; if (!Q || Q.answered) return;
   Q.answered = true;
   const q = Q.q, correct = oi === q.answer;
+  if (window.__bqWrong) window.__bqWrong(q.id, correct);
   [...$('qOpts').children].forEach(b => {
     b.disabled = true;
     const v = +b.dataset.oi;

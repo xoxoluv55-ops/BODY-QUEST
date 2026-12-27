@@ -5,6 +5,16 @@
   'use strict';
   var me = document.currentScript;
   var ch = me && me.getAttribute('data-ch');
+
+  // 틀린 문제를 기기에 남겨 첫 화면 '오답 복습'에서 보여 줍니다. 다시 맞히면 지웁니다. (순환계가 채점할 때 호출)
+  window.__bqWrong = function (id, ok) {
+    try {
+      var KEY = 'bq_wrong_v1', all = JSON.parse(localStorage.getItem(KEY) || '{}') || {}, k = ch + ':' + id;
+      if (ok) delete all[k]; else all[k] = { n: ((all[k] && all[k].n) || 0) + 1, ts: Date.now() };
+      localStorage.setItem(KEY, JSON.stringify(all));
+    } catch (e) {}
+  };
+
   if (!ch || window.parent === window) { window.__bqComplete = function () {}; return; }
 
   var last = 0;
